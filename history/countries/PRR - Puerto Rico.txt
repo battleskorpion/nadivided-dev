@@ -1,15 +1,63 @@
 capital = 399
 oob = "PRR_1936"
-set_research_slots = 3
+
+
 set_technology = {
 	# Base Latin American Tech
-	# basic_train = 1
-	# gw_artillery = 1
+	basic_train = 1
+	gw_artillery = 1
 	infantry_weapons = 1
-	# interwar_antiair = 1
-	# tech_engineers = 1
-	support_weapons = 1
+	interwar_antiair = 1
+	tech_engineers = 1
+	tech_support = 1
 	tech_trucks = 1
+	fuel_silos = 1
+	fuel_refining = 1
+	bicycle_infantry = 1
+	militia_tech = 1
+	tech_military_police = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+	marines = 1
+	engine_tech_1 = 1
+}
+
+if = {
+	limit = { has_dlc = "No Compromise, No Surrender" }
+	set_technology = { rangers_tech = 1 }
+}
+
+if = {
+	limit = { has_dlc = "Man the Guns" }
+		set_naval_oob = "PRR_1936_naval_mtg"
+	else = {
+		set_naval_oob = "USA_1936_naval_legacy"
+	}
+}
+
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_air_oob = "PRR_1936_air_bba"
+	set_technology = {
+		aa_lmg = 1
+		early_bombs = 1
+		engines_1 = 1
+		engines_2 = 1
+		iw_small_airframe = 1
+		bba_early_transport_plane = 1 # Douglas DC-2
+		iw_medium_airframe = 1 # Douglas DB-1 
+		basic_medium_airframe = 1 # Douglas B-18 Bolo
+		air_torpedoe_1 = 1
+		photo_reconnaisance = 1
+	}
+	else = {
+		set_air_oob = "PRR_1936_air_legacy"
+		set_technology = {
+			early_fighter = 1
+			early_transport_plane = 1 # Douglas DC-2
+			early_bomber = 1 # Douglas DB-1 
+		}
+	}
 }
 
 if = {
@@ -18,11 +66,27 @@ if = {
 	}
 	set_technology = {
 		# Base Latin American Tech
-		early_ship_hull_cruiser = 1
-		early_ship_hull_light = 1
 		early_ship_hull_submarine = 1
+		early_ship_hull_light = 1
+		basic_ship_hull_light = 1
+		early_ship_hull_heavy = 1
+		early_ship_hull_cruiser = 1
+		basic_ship_hull_cruiser = 1
 		mtg_transport = 1
 		submarine_mine_laying = 1
+
+		basic_naval_mines = 1
+
+		## Modules##
+		basic_battery = 1
+		basic_light_battery = 1
+		basic_heavy_battery = 1
+		smoke_generator = 1
+		basic_torpedo = 1
+		sonar = 1
+		basic_depth_charges = 1
+		basic_cruiser_armor_scheme = 1
+		basic_heavy_armor_scheme = 1
 	}
 	else = {
 		set_technology = {
@@ -35,32 +99,280 @@ if = {
 	}
 }
 
+if = {
+	limit = {
+		has_dlc = "By Blood Alone"
+	}
+	create_equipment_variant = {
+		name = "P-26A" # Boeing P-26 Peashooter
+		type = small_plane_airframe_0
+		modules = {
+			fixed_main_weapon_slot = light_mg_2x
+			engine_type_slot = engine_1_1x
+			fixed_auxiliary_weapon_slot_1 = bomb_locks
+		}
+		obsolete = yes
+		icon = "GFX_USA_light_plane_2_medium"
+	}
+	create_equipment_variant = { # Model Before the B-18
+		name = "DB-1"		# Douglas DB-1 
+		type = medium_plane_airframe_0
+		modules = {
+			fixed_main_weapon_slot = medium_bomb_bay
+			engine_type_slot = engine_1_2x
+			special_type_slot_1 = lmg_defense_turret
+		}
+		obsolete = yes
+		icon = "GFX_medium_plane_0_medium"
+	}
+	create_equipment_variant = { # Model Before the B-18
+		name = "DB-2"		# Douglas DB-2
+		type = medium_plane_airframe_0
+		modules = {
+			fixed_main_weapon_slot = medium_bomb_bay
+			engine_type_slot = engine_1_2x
+			special_type_slot_1 = lmg_defense_turret_2x
+		}
+		obsolete = yes
+		icon = "GFX_USA_early_bomber_medium"
+	}
+	create_equipment_variant = { # Ramey Air Force Base, built in 1936, had the 417th Bombardment Squadron, which used the Douglas B-18 Bolo 
+		name = "B-18"		# Douglas B-18 Bolo
+		type = medium_plane_airframe_1
+		modules = {
+			fixed_main_weapon_slot = medium_bomb_bay
+			engine_type_slot = engine_2_2x
+			special_type_slot_1 = lmg_defense_turret
+		}
+		icon = "GFX_USA_early_bomber_medium"
+	}
+}
+
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	# Battleships #
+	create_equipment_variant = {
+		name = "Nueva York Class"					# represents Wyoming (Arkansas) and New York classes
+		type = ship_hull_heavy_1
+		name_group = USA_BB_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_heavy_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = heavy_ship_engine_1
+			fixed_ship_secondaries_slot = ship_secondaries_1
+			fixed_ship_armor_slot = ship_armor_bb_1
+			front_1_custom_slot = empty
+			mid_1_custom_slot = ship_airplane_launcher_1
+			mid_2_custom_slot = ship_secondaries_1
+			rear_1_custom_slot = ship_heavy_battery_1
+		}
+		obsolete = yes
+	}
+	# Light Cruisers #
+	create_equipment_variant = {
+		name = "Bronx Class"
+		type = ship_hull_cruiser_1
+		obsolete = yes
+		name_group = USA_CL_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_medium_battery_2
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = cruiser_ship_engine_2
+			fixed_ship_armor_slot = ship_armor_cruiser_3
+			fixed_ship_secondaries_slot = dp_ship_secondaries_1
+			front_1_custom_slot = ship_light_medium_battery_2
+			mid_1_custom_slot = ship_airplane_launcher_1
+			mid_2_custom_slot = ship_anti_air_1
+			rear_1_custom_slot = ship_light_medium_battery_2
+		}
+	}
+	create_equipment_variant = {
+		name = "Brooklyn Class"
+		type = ship_hull_cruiser_2
+		name_group = USA_CL_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_medium_battery_2
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = cruiser_ship_engine_2
+			fixed_ship_armor_slot = ship_armor_cruiser_3
+			fixed_ship_secondaries_slot = dp_ship_secondaries_1
+			front_1_custom_slot = ship_light_medium_battery_2
+			mid_1_custom_slot = ship_airplane_launcher_1
+			mid_2_custom_slot = ship_anti_air_1
+			rear_1_custom_slot = ship_light_medium_battery_2
+		}
+	}
+}
+
+# Leaders
+
+recruit_character = PRR_Rafael_Martinez_Nadal
+recruit_character = PRR_Cesar_Andreu_Iglesias
+recruit_character = PRR_Santiago_Iglesias_Pantin
+recruit_character = PRR_Blanton_C_Winship
+recruit_character = PRR_Pedro_Albizu_Campos
+recruit_character = PRR_Jose_Coll_Y_Cuchi
+recruit_character = PRR_Puerto_Rico_Military_Junta
+recruit_character = PRR_Gobierno_Fortaleza
+recruit_character = PRR_Luis_Munoz_Marin
+recruit_character = PRR_Luis_A_Ferre
+recruit_character = PRR_Theodore_Roosevelt_III
+recruit_character = PRR_Ramon_Mirabal_Carrion
+recruit_character = PRR_Antonio_Rafael_Barcelo_y_Martinez
+recruit_character = PRR_Ernesto_Ramos_Antonini
+recruit_character = PRR_Felica_Rincon_De_Gautier
+recruit_character = PRR_Bolivar_Pagan_Luca
+recruit_character = PRR_Clemente_Soto_Velez
+recruit_character = PRR_Juan_Antonio_Corretjer_Montes
+recruit_character = PRR_Laura_Meneses_Del_Carpio
+recruit_character = PRR_Alfonso_Miranda_Esteve
+
+# Advisor
+
+recruit_character = PRR_Eleanor_Butler_Roosevelt
+recruit_character = PRR_Hugo_David_Storer_Tavarez
+recruit_character = PRR_Rafael_Carrion_Sr
+recruit_character = PRR_Jose_Teodoro_Moscoso_Mora
+recruit_character = PRR_Roberto_Sanchez_Vilella
+
+
+# Army
+
+recruit_character = PRR_Elisha_Francis_Riggs_Jr
+recruit_character = PRR_Luis_Raul_Esteves
+recruit_character = PRR_Salvador_T_Roig
+recruit_character = PRR_Juan_Cesar_Davila
+recruit_character = PRR_Virgilio_N_Cordero_Jr
+recruit_character = PRR_Rudolph_W_Riefkohl
+recruit_character = PRR_Gilberto_Jose_Marxuach
+recruit_character = PRR_Manuel_Goded_Llopis
+recruit_character = PRR_John_A_Wilson
+recruit_character = PRR_Jose_E_Colom
+recruit_character = PRR_Charles_Cuprill_Oppenheimer
+recruit_character = PRR_Virgil_R_Miller
+recruit_character = PRR_Eduardo_Andino
+recruit_character = PRR_John_R_Mendenhall
+recruit_character = PRR_Raimundo_Diaz_Pacheco
+recruit_character = PRR_Tomas_Lopez_De_Victoria
+recruit_character = PRR_Blanca_Canales_Torresola
+recruit_character = PRR_Daniel_Santos_Betancourt
+recruit_character = PRR_Carmelo_Delgado_Delgado
+recruit_character = PRR_Antulio_Segarra_Guiot
+recruit_character = PRR_Alberto_A_Pico
+recruit_character = PRR_Carlos_Betances_Ramirez
+recruit_character = PRR_Agustin_Ramos_Calero
+recruit_character = PRR_Teofilo_Marxuach_Plumey
+recruit_character = PRR_Carmen_Contreras_Bozak
+recruit_character = PRR_Enrique_De_Orbeta_Miranda
+recruit_character = PRR_Jose_Semidei_Rodriguez
+recruit_character = PRR_Carlos_Fernando_Chardon_Palacios
+
+
+recruit_character = PRR_Kermit_Roosevelt_Sr
+recruit_character = PRR_Archibald_Roosevelt_Sr
+recruit_character = PRR_Quentin_Roosevelt_II
+
+# Navy
+
+recruit_character = PRR_Horacio_Rivero_Jr
+recruit_character = PRR_Frederick_Lois_Riefkohl
+recruit_character = PRR_Joseph_B_Alviles_Sr
+recruit_character = PRR_Rafael_Celestino_Benitez
+recruit_character = PRR_Jose_M_Cabanillas
+recruit_character = PRR_Edmund_Ernest_Garcia
+recruit_character = PRR_Marion_Frederic_Ramirez_De_Arellano
+
+recruit_character = PRR_Theodore_Roosevelt_IV
+recruit_character = PRR_Cornelius_V_S_Roosevelt_III
+recruit_character = PRR_Joseph_Willard_Roosevelt
+
+# AIR
+
+recruit_character = PRR_Felix_Rigau_Carrera
+recruit_character = PRR_Clara_Livingston
+recruit_character = PRR_Mihiel_Gilormini_Pacheco
+recruit_character = PRR_Cesar_Luis_Gonzalez_Cardona
+recruit_character = PRR_Jose_Antonio_Muniz_Vazquez
+recruit_character = PRR_Alberto_A_Nido
+
+# SPY
+
+recruit_character = PRR_Julius_Lopez
+
+# SCIENCE
+
+recruit_character = PRR_Facundo_Bueso_Sanllehi
+recruit_character = PRR_Fernando_E_Rodriguez_Vargas
+recruit_character = PRR_Carlos_Eugenio_Chardon_Palacios
+recruit_character = PRR_Antonio_S_Lucchetti
+
 add_ideas = {
 	agrarian_economy
+	PRR_great_depression_1
+	PRR_widespread_illiteracy_1
+	PRR_hurricane_recovery
+	PRR_national_guard_1
+	PRR_scars_of_rio_piedras
+}
+
+every_owned_state = {
+	limit = { state = 399 }
+	add_dynamic_modifier = { modifier = PRR_plantations	}	
 }
 
 set_convoys = 100
+set_research_slots = 2
+set_stability = 0.45
+set_war_support = 60
+starting_train_buffer = 5
+add_command_power = 10
+
+country_event = { id = puerto_rico.8 hours = 2 } #Intro
+country_event = { id = puerto_rico.11 days = 7 } # Blanton Winship Address
+country_event = { id = puerto_rico.12 days = 14 random_days = 7 } # Meeting with Marin
+country_event = { id = puerto_rico.1 days = 120 random_days = 7 } # lois return
+country_event = { id = puerto_rico.2 days = 300 random_days = 7 } #Son Cubano
+country_event = { id = puerto_rico.3 days = 54 } #Assasination Attempt!
+country_event = { id = puerto_rico.4 days = 400 random_days = 7 } # Preciosa
+country_event = { id = puerto_rico.5 days = 1 random_days = 500 } # Alberto A. Picó wishes to enlist!
+country_event = { id = puerto_rico.13 days = 365 random_days = 500 } # Agustin enlists!
+country_event = { id = PRR_airforce.4 days = 60 random_days = 7 } # Ramsey Air Force Base built!
+country_event = { id = puerto_rico.14 days = 2 random_days = 125 } # Second Sugar Strike!
+country_event = { id = puerto_rico.15 days = 3 random_days = 250 } # Emmigration Crisis gets worse!
+country_event = { id = puerto_rico.16 days = 30 random_days = 14 } # Sterilization Scheme Exposed!
+country_event = { id = puerto_rico.19 days = 125 random_days = 250 } # Charron enlists!
+country_event = { id = puerto_rico.20 days = 365 random_days = 250 } # Cerveza India Brewery
+country_event = { id = puerto_rico.21 days = 90 random_days = 250 } # Commie Machetero Militia forms!
+country_event = { id = puerto_rico.22 days = 30 random_days = 250 } # Nationalists seize warehouse equipment!
+country_event = { id = puerto_rico.24 days = 14 random_days = 500 } # Nationalists carry out a car bombing! Yeah theyre doing IRA now
+country_event = { id = puerto_rico.25 days = 28 random_days = 125 } # Commies form Trade Union
+country_event = { id = puerto_rico.27 days = 180 random_days = 90 } # Weapon smuggling boat intercepted
+
 set_popularities = {
-	democratic = 20
-	communism = 10
-	neutrality = 50
-	fascism = 20
+	democratic = 1
+	communism = 1
+	neutrality = 95
+	fascism = 1
+	longism = 1
+	progressivism = 1
 }
 
-recruit_character = PRR_francis_riggs
+# SETTING VARIABLES
+
+set_variable = { PRR_operation_bootstrap_cost_variable = 20 }
+
 set_politics = {
 	ruling_party = neutrality
-	last_election = "1934.5.16"
+	last_election = "1936.11.8"
 	election_frequency = 48
 	elections_allowed = no
-}
-
-create_country_leader = {
-	name = "Luis Muñoz Rivera"
-	picture = "gfx//leaders//PRR//portrait_luis_rivera.dds"
-	expire = "1965.1.1"
-	ideology = liberalism
-	traits = {
-		#
-	}
 }

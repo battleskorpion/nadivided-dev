@@ -1,0 +1,5896 @@
+### search_filters = {FOCUS_FILTER_POLITICAL}
+### search_filters = {FOCUS_FILTER_RESEARCH}
+### search_filters = {FOCUS_FILTER_INDUSTRY}
+### search_filters = {FOCUS_FILTER_STABILITY}
+### search_filters = {FOCUS_FILTER_WAR_SUPPORT}
+### search_filters = {FOCUS_FILTER_MANPOWER}
+### search_filters = {FOCUS_FILTER_ANNEXATION}
+### search_filters = {FOCUS_FILTER_USA_CONGRESS}
+
+
+focus_tree = {
+	id = puertorico_focus
+	
+	country = {
+		factor = 0
+		
+		modifier = {
+			add = 10
+			tag = PRR
+		}
+		
+		modifier = {
+			add = 10
+			original_tag = PRR
+		}
+	}
+	continuous_focus_position = { x = 50 y = 3000 }
+	default = no
+
+	######## POLITICAL BRANCH ############
+
+	focus = {
+
+		id = PRR_continue_blanton_winship_regime
+		icon = GFX_focus_NOR_quislings_regime
+		#prerequisite = { focus = PUE_the_insular_government_of_puerto_rico }
+		mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = -5
+		y = 0
+		#relative_position_id = PUE_the_insular_government_of_puerto_rico
+		cost = 10
+	
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			add_war_support = 0.10
+			add_political_power = 150
+			army_experience = 10
+		} 
+		
+	}
+
+	focus = {
+
+		id = PRR_oust_blanton_winship
+		icon = GFX_focus_prc_remove_chiang_kai_shek
+		#prerequisite = { focus = PUE_the_insular_government_of_puerto_rico }
+		mutually_exclusive = { focus = PRR_continue_blanton_winship_regime }
+		x = 40
+		y = 0
+		relative_position_id =  PRR_continue_blanton_winship_regime
+		cost = 10
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			add_political_power = -10
+
+			retire_country_leader = yes	
+
+			add_country_leader_role = {
+				character = PRR_Puerto_Rico_Military_Junta
+				country_leader={
+					expire = "1965.1.1"
+					ideology = junta
+					traits = {
+						AFG_provisional_government_trait
+					}
+				}
+				promote_leader = yes
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			PRR = {
+				country_event = {
+					id = PRR_junta.1
+					hours = 0
+				}
+			}
+		} 
+		
+	}
+
+	focus = {
+
+		id = PRR_choosing_successor
+		icon = GFX_focus_GER_a_strong_successor
+		prerequisite = { focus = PRR_oust_blanton_winship }
+		mutually_exclusive = { focus = PRR_return_to_democracy }
+		x = 15
+		y = 1
+		relative_position_id =  PRR_continue_blanton_winship_regime
+		cost = 1
+	
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 10
+
+			PRR = {
+				country_event = {
+					id = PRR_junta.3
+					hours = 0
+				}
+			}
+		} 
+		
+	}
+
+	focus = {
+
+		id = PRR_return_to_democracy
+		icon = GFX_SOV_return_democracy_to_the_party_ccp_2d_sov_compatibility
+		prerequisite = { focus = PRR_oust_blanton_winship }
+		mutually_exclusive = { focus = PRR_choosing_successor }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_oust_blanton_winship
+		cost = 10
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 15
+
+			add_timed_idea = {
+				idea = PRR_democratic_transition
+				days = 150
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_unban_political_parties
+		icon = GFX_focus_CHL_1938_chilean_presidential_election
+		prerequisite = { focus = PRR_return_to_democracy }
+		#mutually_exclusive = { focus = PRR_choosing_successor }
+		x = -1
+		y = 1
+		relative_position_id =  PRR_return_to_democracy
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+		}
+
+		completion_reward = {
+			add_political_power = 25
+
+			remove_ideas = PRR_scars_of_rio_piedras
+		} 
+		
+	}
+
+	focus = {
+
+		id = PRR_restore_civillian_government
+		icon = GFX_focus_DEN_civilian_preparations
+		prerequisite = { focus = PRR_return_to_democracy }
+		#mutually_exclusive = { focus = PRR_choosing_successor }
+		x = 2
+		y = 0
+		relative_position_id =  PRR_unban_political_parties
+		cost = 10
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			neutrality < 0.60
+		}
+
+		completion_reward = {
+
+			retire_country_leader = yes	
+
+			add_country_leader_role = {
+				character = PRR_Gobierno_Fortaleza
+				country_leader={
+					expire = "1965.1.1"
+					ideology = oligarchism
+					traits = {
+						AFG_provisional_government_trait emergency_powers
+					}
+				}
+				promote_leader = yes
+			}
+
+			add_timed_idea = {
+				idea = PRR_civillian_government_restored
+				days = 150
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			hidden_effect = {
+				news_event = {
+				 	id = PRR_news_events.1
+					hours = 12
+				}
+			}
+
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_prepare_for_election
+		icon = GFX_focus_generic_election
+		prerequisite = { focus = PRR_restore_civillian_government }
+		prerequisite = { focus = PRR_unban_political_parties }
+		#mutually_exclusive = { focus = PRR_choosing_successor }
+		x = -1
+		y = 1
+		relative_position_id =  PRR_restore_civillian_government
+		cost = 1
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			add_political_power = 25
+			unlock_decision_category_tooltip = PRR_election_campaign_category
+		}
+	}
+
+	focus = {
+		id = PRR_writing_constitution
+		icon = GFX_focus_CHL_endorse_the_constitution
+		prerequisite = { focus = PRR_hosting_primaries }
+		#prerequisite = { focus = PRR_prepare_for_election }
+		#mutually_exclusive = { focus = PRR_choosing_successor }
+		x = 0
+		y = 2
+		relative_position_id =  PRR_prepare_for_election
+		cost = 1000 # event mid through will complete focus this is to just fuck with people lol
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			neutrality < 0.50
+			OR = {
+				longism > 0.15
+				fascism > 0.15
+				democratic > 0.15
+				communism > 0.15
+				progressivism > 0.15
+			}
+		}
+
+		select_effect = {
+			country_event = {
+				id = PRR_constitution.1
+				days = 5
+				random_days = 5
+			}
+		}
+
+		completion_reward = {
+			add_political_power = 50
+			add_ideas = PRR_puerto_rican_constitution
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = PRR_constitution_being_written_tt
+
+			hidden_effect = {
+				set_rule = { 
+					can_declare_war_on_same_ideology = yes
+					can_only_justify_war_on_threat_country = no
+					can_join_opposite_factions = yes
+					can_join_factions = yes
+					can_join_factions_not_allowed_diplomacy = yes
+					can_puppet = yes
+					can_create_collaboration_government = yes
+					can_create_factions = yes
+					can_send_volunteers = yes
+				}
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_hosting_primaries
+		icon = GFX_focus_PER_women_vote
+		prerequisite = { focus = PRR_prepare_for_election }
+		#mutually_exclusive = { focus = PRR_choosing_successor }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_prepare_for_election
+		cost = 1000
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			neutrality < 0.50
+		}
+
+		select_effect = {
+			country_event = {
+				id = PRR_primaries.1
+				days = 5
+				random_days = 7
+			}
+		}
+
+		completion_reward = {
+			add_political_power = 25
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = PRR_primary_elections_tt
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_first_puerto_rican_national_election
+		icon = GFX_focus_ARG_the_clean_election
+		prerequisite = { focus = PRR_writing_constitution }
+		#mutually_exclusive = { focus = PRR_choosing_successor }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_writing_constitution
+		cost = 1
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			neutrality < 0.30
+		}
+
+		completion_reward = {
+			add_political_power = 25
+			PRR = {
+				country_event = {
+					id = PRR_elections.1
+					days = 0
+				}
+			}
+
+			custom_effect_tooltip = PRR_elections_tt
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_teddy_the_third_wins_election
+		icon = GFX_focus_ARG_juan_peron_elected
+		prerequisite = { focus = PRR_first_puerto_rican_national_election }
+		mutually_exclusive = { focus = PRR_luis_ferre_wins_election focus = PRR_republican_union_victory focus = PRR_liberal_victory focus = PRR_socialist_victory focus = PRR_communist_victory focus = PRR_nationalist_victory }
+		x = -40
+		y = 1
+		relative_position_id =  PRR_first_puerto_rican_national_election
+		cost = 0
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			always = false
+			has_country_flag = PRR_campaigned_for_teddy
+		}
+
+		completion_reward = {
+			add_political_power = 50
+			add_popularity = {
+				ideology = progressivism
+				popularity = 0.10
+			}
+			PRR_Theodore_Roosevelt_III = {
+				add_field_marshal_role = {
+					traits = { career_officer war_hero inspirational_leader ranger jungle_rat }
+					skill = 2
+					attack_skill = 2
+					defense_skill = 2
+					planning_skill = 4
+					logistics_skill = 3
+				}
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = PRR_Eleanor_Butler_Roosevelt
+
+			hidden_effect = {
+				country_event = {
+					id = PRR_teddy_presidency.1
+					days = 50
+					random_days = 5
+				}
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_establish_new_party
+		icon = GFX_focus_ARG_alvears_democracy
+		prerequisite = { focus = PRR_teddy_the_third_wins_election }
+		#mutually_exclusive = { }
+		x = -2
+		y = 1
+		relative_position_id =  PRR_teddy_the_third_wins_election
+		cost = 1
+	
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			set_party_name = {
+				ideology = progressivism
+				long_name = PRR_progressivism_bull_moose_party_long
+				name = PRR_progressivism_bull_moose_party
+			}
+			hidden_effect = {
+				set_temp_variable = {
+					var = PRR_teddy_the_third_wins_election_var
+					value = party_popularity@progressivism
+				}
+				multiply_temp_variable = {
+					var = PRR_teddy_the_third_wins_election_var
+					value = 0.50
+				}
+			}
+			custom_effect_tooltip = PRR_progressivism_popularity_adds_stability_tt 			
+			add_stability = PRR_teddy_the_third_wins_election_var
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_give_new_deal_for_puerto_rico
+		icon = GFX_STX_new_deal
+		prerequisite = { focus = PRR_establish_new_party }
+		#mutually_exclusive = { }
+		x = -1
+		y = 1
+		relative_position_id =  PRR_establish_new_party
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			add_ideas = PRR_new_deal_to_puerto_rico_1
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_legacy_square_deal
+		icon = GFX_goal_generic_dangerous_deal
+		prerequisite = { focus = PRR_establish_new_party }
+		#mutually_exclusive = { }
+		x = 2
+		y = 0
+		relative_position_id =  PRR_give_new_deal_for_puerto_rico
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			add_ideas = PRR_square_deal
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_war_on_poverty
+		icon = GFX_focus_trvd_vvar_on_poor_people
+		prerequisite = { focus = PRR_give_new_deal_for_puerto_rico }
+		prerequisite = { focus = PRR_legacy_square_deal }
+		#mutually_exclusive = { }
+		x = 1
+		y = 1
+		relative_position_id =  PRR_give_new_deal_for_puerto_rico
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			add_political_power = 75
+
+			if = {
+				limit = { has_idea = PRR_great_depression_1 }
+
+				swap_ideas = {
+					remove_idea = PRR_great_depression_1
+					add_idea = PRR_great_depression_2
+				}
+			}
+			else_if = {
+				limit = { has_idea = PRR_great_depression_2 }
+
+				swap_ideas = {
+					remove_idea = PRR_great_depression_2
+					add_idea = PRR_great_depression_3
+				}
+			}
+			else_if = {
+				limit = { has_idea = PRR_great_depression_3 }
+
+				remove_ideas = PRR_great_depression_3
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_child_labor_ban_act
+		icon = GFX_focus_generic_industrial_experts
+		prerequisite = { focus = PRR_war_on_poverty }
+		#mutually_exclusive = { }
+		x = -1
+		y = 1
+		relative_position_id =  PRR_war_on_poverty
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			add_political_power = 50
+
+			if = {
+				limit = { has_idea = PRR_great_depression_1 }
+
+				swap_ideas = {
+					remove_idea = PRR_great_depression_1
+					add_idea = PRR_great_depression_2
+				}
+			}
+			else_if = {
+				limit = { has_idea = PRR_great_depression_2 }
+
+				swap_ideas = {
+					remove_idea = PRR_great_depression_2
+					add_idea = PRR_great_depression_3
+				}
+			}
+			else_if = {
+				limit = { has_idea = PRR_great_depression_3 }
+
+				remove_ideas = PRR_great_depression_3
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_social_security_act
+		icon = GFX_focus_STX_social_security
+		prerequisite = { focus = PRR_war_on_poverty }
+		#mutually_exclusive = { }
+		x = 2
+		y = 0
+		relative_position_id =  PRR_child_labor_ban_act
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			add_political_power = 50
+
+			if = {
+				limit = { has_idea = PRR_great_depression_1 }
+
+				swap_ideas = {
+					remove_idea = PRR_great_depression_1
+					add_idea = PRR_great_depression_2
+				}
+			}
+			else_if = {
+				limit = { has_idea = PRR_great_depression_2 }
+
+				swap_ideas = {
+					remove_idea = PRR_great_depression_2
+					add_idea = PRR_great_depression_3
+				}
+			}
+			else_if = {
+				limit = { has_idea = PRR_great_depression_3 }
+
+				remove_ideas = PRR_great_depression_3
+			}
+			
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_minimum_wage_reform
+		icon = GFX_focus_eng_concessions_to_the_trade_unions
+		prerequisite = { focus = PRR_child_labor_ban_act }
+		prerequisite = { focus = PRR_social_security_act }
+		#mutually_exclusive = { }
+		x = 1
+		y = 1
+		relative_position_id =  PRR_child_labor_ban_act
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			add_ideas = WDC_flsa
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_execute_plan_chardon
+		icon = GFX_focus_generic_farmland
+		prerequisite = { focus = PRR_legacy_square_deal }
+		#mutually_exclusive = { }
+		x = 2
+		y = 1
+		relative_position_id =  PRR_legacy_square_deal
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			random_owned_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+			add_ideas = PRR_plantation_economy_2
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_trust_busting_sugar_monopolies
+		icon = GFX_focus_BRA_support_sugar_barons
+		prerequisite = { focus = PRR_execute_plan_chardon }
+		#mutually_exclusive = { }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_execute_plan_chardon
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			random_owned_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+			IF = {
+				limit = {
+					has_idea = agrarian_economy
+				}
+				swap_ideas = {
+					remove_idea = agrarian_economy
+					add_idea = modest_commerial_industries
+				}
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_develop_rural_regions
+		icon = GFX_focus_PRC_rural_region_development
+		prerequisite = { focus = PRR_trust_busting_sugar_monopolies }
+		#mutually_exclusive = { }
+		x = -1
+		y = 1
+		relative_position_id =  PRR_trust_busting_sugar_monopolies
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			random_owned_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+			add_offsite_building = {
+				type = industrial_complex
+				level = 2
+			}
+			add_resource = {
+				type = oil
+				amount = 4
+				state = 399
+			}
+			add_resource = {
+				type = coal
+				amount = 4
+				state = 399
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_develop_urban_regions
+		icon = GFX_focus_SWE_urbanization
+		prerequisite = { focus = PRR_trust_busting_sugar_monopolies }
+		#mutually_exclusive = { }
+		x = 1
+		y = 1
+		relative_position_id =  PRR_trust_busting_sugar_monopolies
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			random_owned_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+			add_offsite_building = {
+				type = arms_factory
+				level = 2
+			}
+			add_resource = {
+				type = steel
+				amount = 4
+				state = 399
+			}
+			add_resource = {
+				type = aluminium
+				amount = 4
+				state = 399
+			}
+		} 
+		
+	}
+
+
+	focus = {
+		id = PRR_establish_prra
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = PRR_give_new_deal_for_puerto_rico }
+		#mutually_exclusive = { }
+		x = -4
+		y = 1
+		relative_position_id =  PRR_legacy_square_deal
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			add_political_power = 100
+			add_offsite_building = {
+				type = industrial_complex
+				level = 1
+			}
+			add_ideas = PRR_prra_established
+		} 
+		
+	}
+
+
+	focus = {
+		id = PRR_giving_research_grants
+		icon = GFX_focus_NORDIC_dem_capstone_research
+		prerequisite = { focus = PRR_establish_prra }
+		#mutually_exclusive = { }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_establish_prra
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			PRR_no_more_illiteracy_rate = yes
+		}
+
+		completion_reward = {
+
+			add_research_slot = 1		
+
+			add_tech_bonus = {
+				name = PRR_research_funds_granted
+				uses = 1
+				bonus = 1
+				category = industry
+			}
+			add_tech_bonus = {
+				name = PRR_research_funds_granted
+				uses = 1
+				bonus = 1
+				category = electronics
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			add_ideas = PRR_research_grants
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_expanding_research_sites
+		icon = GFX_STX_education_reforms
+		prerequisite = { focus = PRR_giving_research_grants }
+		#mutually_exclusive = { }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_giving_research_grants
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	
+		available_if_capitulated = yes
+
+		available = {
+			num_of_factories > 50
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			PRR_no_more_illiteracy_rate = yes
+		}
+
+		completion_reward = {
+			add_research_slot = 1
+			add_tech_bonus = {
+				name = PRR_research_sites_expanded
+				uses = 1
+				bonus = 1
+				category = industry
+			}
+			add_tech_bonus = {
+				name = PRR_research_funds_granted
+				uses = 1
+				bonus = 1
+				category = electronics
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			swap_ideas = {
+				remove_idea= PRR_research_grants
+				add_idea = PRR_research_grants_2
+			}
+
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_experiment_rocket_research
+		icon = GFX_focus_rocketry
+		prerequisite = { focus = PRR_strategic_bombers }
+		#mutually_exclusive = { }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_strategic_bombers
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	
+		available_if_capitulated = yes
+
+		available = {
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = jet_rocket_bonus
+				ahead_reduction = 2
+				uses = 2
+				category = rocketry
+				category = jet_technology
+			}
+
+			add_breakthrough_progress = {
+				specialization = specialization_air
+				value = 0.50
+			}
+
+			random_core_state = {
+				add_building_construction = {
+					type = air_facility
+					level = 1
+				}
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_rubber_plant_innovation
+		icon = GFX_focus_rubber
+		prerequisite = {
+			focus = PRR_more_national_guard_funds
+		}
+		x = -5
+		y = 1
+		relative_position_id = PRR_more_national_guard_funds
+		cost = 7.2
+		ai_will_do = {
+			factor = 100
+		}
+		available_if_capitulated = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available = {
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = synt
+				bonus = 1.5
+				uses = 1
+				category = synth_resources
+			}
+		}
+	}
+
+	focus = {
+		id = PRR_contract_with_american_car_companies
+		icon = GFX_focus_PHI_trucks_and_transport_requisition
+		prerequisite = {
+			focus = PRR_rubber_plant_innovation
+		}
+		x = -2
+		y = 1
+		relative_position_id = PRR_rubber_plant_innovation
+		cost = 7.2
+		ai_will_do = {
+			factor = 100
+		}
+		available_if_capitulated = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available = {
+		}
+		completion_reward = {
+			add_offsite_building = {
+				type = arms_factory
+				level = 2
+			}
+			IF = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				custom_effect_tooltip = available_mio_tt
+				show_mio_tooltip = PRR_ford_motor_company_organization
+				mio:PRR_ford_motor_company_organization = {
+					add_mio_size = 2
+				}
+			}
+			else = {
+				custom_effect_tooltip = available_aircraft_manufacturer
+				show_ideas_tooltip = PRR_ford_motor_company_idea
+			}
+		}
+	}
+
+	focus = {
+		id = PRR_develop_synthetic_rubber
+		icon = GFX_focus_synth_facility
+		prerequisite = {
+			focus = PRR_rubber_plant_innovation
+		}
+		x = 0
+		y = 1
+		relative_position_id = PRR_rubber_plant_innovation
+		cost = 7.2
+		ai_will_do = {
+			factor = 100
+		}
+		available_if_capitulated = yes
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { has_tech = synth_oil_experiments }
+		completion_reward = {
+			custom_effect_tooltip = SLA_research_syth_tt
+			random_owned_controlled_state = {
+				if = {
+					limit = {
+						free_building_slots = {
+							building = synthetic_refinery
+							size > 2
+							include_locked = yes
+						}
+						OR = {
+							is_in_home_area = yes
+							NOT = {
+								owner = {
+									any_owned_state = {
+										free_building_slots = {
+											building = synthetic_refinery
+											size > 2
+											include_locked = yes
+										}
+										is_in_home_area = yes
+									}
+								}
+							}
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = synthetic_refinery
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			add_resource = {
+				type = rubber
+				amount = 4
+				state = 399
+			}
+		}
+	}
+
+	focus = {
+		id = PRR_upgrade_unniversity_pr_physics_deparment
+		icon = GFX_focus_generic_nuclear_development
+		prerequisite = { focus = PRR_strategic_bombers }
+		#mutually_exclusive = { }
+		x = 2
+		y = 1
+		relative_position_id =  PRR_strategic_bombers
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	
+		available_if_capitulated = yes
+
+		available = {
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRR_experiment_rocket_research
+				uses = 1
+				bonus = 2
+				category = nuclear
+			}
+
+			add_breakthrough_progress = {
+				specialization = specialization_nuclear
+				value = 0.50
+			}
+
+			random_core_state = {
+				add_building_construction = {
+					type = nuclear_facility
+					level = 1
+				}
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_third_roosevelt_deal
+		icon = GFX_focus_introduce_new_deal
+		prerequisite = { focus = PRR_expanding_research_sites }
+		prerequisite = { focus = PRR_minimum_wage_reform }
+		prerequisite = { focus = PRR_develop_rural_regions focus = PRR_develop_urban_regions }
+		#mutually_exclusive = { }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_minimum_wage_reform
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			remove_ideas = PRR_square_deal
+
+			custom_effect_tooltip = generic_skip_one_line_tt	
+
+			swap_ideas = {
+				remove_idea = PRR_new_deal_to_puerto_rico_1
+				add_idea = PRR_new_deal_to_puerto_rico_2
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_expand_operation_bootstrap_funding
+		icon = GFX_focus_generic_industry_investment
+		prerequisite = { focus = PRR_trust_busting_sugar_monopolies }
+		#mutually_exclusive = { }
+		x = 0
+		y = 2
+		relative_position_id =  PRR_trust_busting_sugar_monopolies
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			add_offsite_building = {
+				type = industrial_complex
+				level = 1
+			}
+			add_offsite_building = {
+				type = arms_factory
+				level = 1
+			}
+
+			divide_variable = { PRR_operation_bootstrap_cost_variable = 2 }
+
+			custom_effect_tooltip = PRR_reduced_operation_bootstrap_cost_tt
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_invite_other_roosevelts
+		icon = GFX_focus_CHI_connections_with_shanghai_elites
+		prerequisite = { focus = PRR_teddy_the_third_wins_election }
+		#mutually_exclusive = { focus = PRR_ally_with_fdr }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_teddy_the_third_wins_election
+		cost = 3.6
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			
+			PRR_Kermit_Roosevelt_Sr = {
+				add_corps_commander_role = {
+					traits = {
+						politically_connected war_hero jungle_rat
+					}
+					skill = 1
+					attack_skill = 2
+					defense_skill = 1
+					planning_skill = 1
+					logistics_skill = 3
+				}
+			}
+			PRR_Archibald_Roosevelt_Sr = {
+				add_corps_commander_role = {
+					traits = {
+						politically_connected war_hero career_officer
+					}
+					skill = 3
+					attack_skill = 2
+					defense_skill = 4
+					planning_skill = 3
+					logistics_skill = 2
+				}
+			}
+			PRR_Joseph_Willard_Roosevelt = {
+				add_naval_commander_role = {
+					traits = {
+						politically_connected
+					}
+					skill = 1
+					attack_skill = 1
+					defense_skill = 1
+					maneuvering_skill = 2
+					coordination_skill = 2
+				}
+			}
+			399 = {
+				add_manpower = 3
+			}
+		} 
+	}
+
+	focus = {
+		id = PRR_intervening_americas
+		icon = GFX_focus_BRA_north_and_south_america
+		prerequisite = { focus = PRR_teddy_the_third_wins_election }
+		#mutually_exclusive = { focus = PRR_ally_with_fdr }
+		x = 2
+		y = 1
+		relative_position_id =  PRR_teddy_the_third_wins_election
+		cost = 4.3
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			PRR_got_rid_of_depression = yes
+		}
+
+		completion_reward = {
+			add_offsite_building = {
+                type = dockyard
+                level = 1
+            }
+			add_ideas = PRR_intervention_in_the_americas
+		} 
+	}
+
+	focus = {
+		id = PRR_establish_san_juan_accords
+		icon = GFX_goal_generic_alliance
+		prerequisite = { focus = PRR_intervening_americas }
+		mutually_exclusive = { focus = PRR_ally_with_fdr }
+		x = 1
+		y = 1
+		relative_position_id =  PRR_intervening_americas
+		cost = 3
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			create_faction = PRR_san_juan_accords_faction
+			set_rule = { 
+				can_join_opposite_factions = yes
+				can_join_factions = yes
+				can_join_factions_not_allowed_diplomacy = yes
+				can_create_factions = yes
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_ally_with_fdr
+		icon = GFX_focus_fdr
+		prerequisite = { focus = PRR_intervening_americas }
+		mutually_exclusive = { focus = PRR_establish_san_juan_accords }
+		x = 4
+		y = 0
+		relative_position_id =   PRR_establish_san_juan_accords
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		available = {
+			WDC = {
+				has_government = progressivism
+			}
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			create_faction = PRR_progressive_alliance_with_fdr
+			set_rule = { 
+				can_join_opposite_factions = yes
+				can_join_factions = yes
+				can_join_factions_not_allowed_diplomacy = yes
+				can_create_factions = yes
+			}
+
+			WDC = {
+				country_event = {
+					id = PRR_teddy_presidency.2
+					hours = 12
+				}
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_demand_virgin_islands
+		icon = GFX_focus_ARG_argentine_island_sovereignty
+		prerequisite = { focus = PRR_ally_with_fdr focus = PRR_establish_san_juan_accords  }
+		#mutually_exclusive = { focus = PRR_establish_san_juan_accords }
+		x = 2
+		y = 1
+		relative_position_id =  PRR_establish_san_juan_accords
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+		}
+
+		bypass = {
+			owns_state = 483
+		}
+
+		bypass_effect = {
+			IF = {
+				limit = {
+					ROOT = {
+						owns_state = 483
+					}
+				}
+				483 = {
+					add_compliance = 15
+					add_resistance = -5
+				}
+			}
+		}
+
+		completion_reward = {
+
+			every_other_country = {
+				limit = {
+					owns_state = 483
+				}
+				country_event = { id = PRR_junta.8 hours = 2 random_hours = 1 }
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_demand_guantanamo_bay_back
+		icon = GFX_focus_attack_cuba
+		prerequisite = { focus = PRR_demand_virgin_islands  }
+		#mutually_exclusive = { focus = PRR_establish_san_juan_accords }
+		x = -1
+		y = 1
+		relative_position_id =  PRR_demand_virgin_islands
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+		}
+
+		bypass = {
+			owns_state = 454
+		}
+
+		bypass_effect = {
+			IF = {
+				limit = {
+					ROOT = {
+						owns_state = 454
+					}
+				}
+				454 = {
+					add_compliance = 15
+					add_resistance = -5
+				}
+			}
+		}
+
+		completion_reward = {
+			454 = {
+				add_claim_by = PRR
+			}
+
+			every_other_country = {
+				limit = {
+					owns_state = 454
+				}
+				country_event = { id = PRR_junta.11 hours = 2 random_hours = 1 }
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_secure_the_canal_mandate
+		icon = GFX_SOV_protect_the_white_sea_baltic_canal_ccp_2d_sov_compatibility
+		prerequisite = { focus = PRR_demand_virgin_islands  }
+		#mutually_exclusive = { focus = PRR_establish_san_juan_accords }
+		x = 1
+		y = 1
+		relative_position_id =  PRR_demand_virgin_islands
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		bypass = {
+			OR = {
+				LON = {
+					is_subject_of = ROOT
+				}
+				owns_state = 309
+			}
+		}
+
+		bypass_effect = {
+			IF = {
+				limit = {
+					LON = {
+						is_subject_of = ROOT
+					}
+				}
+				LON = {
+					set_cosmetic_tag = LON_panama_canal_zone
+					add_ideas = PRR_generic_subject_autonomy_lowering
+				}
+			}
+		}
+
+		available = {
+		}
+
+		completion_reward = {
+			309 = {
+				add_claim_by = PRR
+			}
+
+			every_other_country = {
+				limit = {
+					owns_state = 309
+				}
+				country_event = { id = PRR_junta.14 hours = 2 random_hours = 1 }
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_antilles_intervention
+		icon = GFX_focus_CHL_liberate_the_caribbean
+		prerequisite = { focus = PRR_demand_guantanamo_bay_back  }
+		prerequisite = { focus = PRR_secure_the_canal_mandate }
+		#mutually_exclusive = { focus = PRR_establish_san_juan_accords }
+		x = 1
+		y = 1
+		relative_position_id =  PRR_demand_guantanamo_bay_back 
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+		}
+
+		completion_reward = {
+			unlock_decision_category_tooltip = PRR_antilles_intervention_category
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_intervene_american_affair
+		icon = GFX_focus_ARG_the_american_push
+		prerequisite = { focus = PRR_antilles_intervention  }
+		#mutually_exclusive = { focus = PRR_establish_san_juan_accords }
+		x = -1
+		y = 1
+		relative_position_id =  PRR_antilles_intervention
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+		}
+
+		completion_reward = {
+			unlock_decision_category_tooltip = PRR_intervene_american_affair_category
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_teddy_america_unified
+		icon = GFX_focus_STX_a_new_union
+		prerequisite = { focus = PRR_intervene_american_affair  }
+		#mutually_exclusive = { focus = PRR_establish_san_juan_accords }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_intervene_american_affair
+		cost = 14.3
+	
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			has_army_manpower = { size > 499999 }
+		}
+
+		completion_reward = {
+			custom_effect_tooltip = SWA_USA_TT		
+			#COMPLETE buLLSHIT
+			set_cosmetic_tag = USA
+			hidden_effect = {
+				core_the_united_states = yes
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_progressive_antilles_union
+		icon = GFX_focus_CHL_liberate_the_caribbean
+		prerequisite = { focus = PRR_antilles_intervention  }
+		#mutually_exclusive = { focus = PRR_establish_san_juan_accords }
+		x = 1
+		y = 1
+		relative_position_id =  PRR_antilles_intervention
+		cost = 3.6
+	
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+		}
+
+		completion_reward = {
+			unlock_decision_tooltip = form_antilles_decision
+
+			set_country_flag = unlock_access_antilles_formable_flag
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_invite_lbj_to_alliance
+		icon = GFX_STX_a_perfect_society
+		prerequisite = { focus = PRR_ally_with_fdr }
+		#mutually_exclusive = { focus = PRR_establish_san_juan_accords }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_ally_with_fdr
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			STX = {
+				has_government = progressivism
+			}
+		}
+
+		completion_reward = {
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_luis_ferre_wins_election
+		icon = GFX_focus_POL_consolidate_sanation_government
+		prerequisite = { focus = PRR_first_puerto_rican_national_election }
+		mutually_exclusive = { focus = PRR_teddy_the_third_wins_election focus = PRR_republican_union_victory focus = PRR_liberal_victory focus = PRR_socialist_victory focus = PRR_communist_victory focus = PRR_nationalist_victory }
+		x = 21
+		y = 0
+		relative_position_id =  PRR_teddy_the_third_wins_election
+		cost = 0
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			always = false
+			has_country_flag = PRR_campaigned_for_luis_ferre
+		}
+
+		completion_reward = {
+			add_political_power = 50
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.10
+			}
+
+			add_ideas = {
+				PRR_puerto_rico_iron_works_idea
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_kickstart_our_own_idustrialization_plan
+		icon = GFX_focus_generic_industral_devlopment_bucket
+		prerequisite = { focus = PRR_luis_ferre_wins_election }
+		#mutually_exclusive = { focus = PRR_adhere_to_southern_populism focus = PRR_more_conservatist_agenda }
+		x = 4
+		y = 1
+		relative_position_id = PRR_luis_ferre_wins_election
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+		}
+
+		completion_reward = {
+			add_timed_idea = {
+				idea = STX_temporary_building_boom
+				days = 90
+			}
+			add_offsite_building = {
+				type = industrial_complex
+				level = 1
+			}
+			add_offsite_building = {
+				type = arms_factory
+				level = 1
+			}
+
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_aid_marins_industrialization
+		icon = GFX_focus_GER_rally_the_industrialists
+		prerequisite = { focus = PRR_kickstart_our_own_idustrialization_plan }
+		#mutually_exclusive = { focus = PRR_adhere_to_southern_populism focus = PRR_more_conservatist_agenda }
+		x = 0
+		y = 1
+		relative_position_id = PRR_kickstart_our_own_idustrialization_plan
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = PRR_research_funds_granted
+				uses = 1
+				bonus = 0.50
+				category = industry
+			}
+			add_tech_bonus = {
+				name = PRR_research_funds_granted
+				uses = 1
+				bonus = 0.50
+				category = electronics
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			IF = {
+				limit = {
+					NOT = {
+						has_idea = PRR_Luis_Munoz_Marin 
+					}
+				}
+				add_ideas = {
+					PRR_Luis_Munoz_Marin
+				}
+			}
+
+			divide_variable = { PRR_operation_bootstrap_cost_variable = 2 }
+
+			custom_effect_tooltip = PRR_reduced_operation_bootstrap_cost_tt
+
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_philatrophist_unniversity
+		icon = GFX_focus_generic_education
+		prerequisite = { focus = PRR_kickstart_our_own_idustrialization_plan }
+		#mutually_exclusive = { focus = PRR_adhere_to_southern_populism focus = PRR_more_conservatist_agenda }
+		x = -2
+		y = 1
+		relative_position_id = PRR_kickstart_our_own_idustrialization_plan
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			PRR_no_more_illiteracy_rate = yes
+		}
+
+		completion_reward = {
+			add_research_slot = 1
+
+			add_ideas = {
+				PRR_research_grants
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_ferres_own_party
+		icon = GFX_focus_ARG_alvears_democracy
+		prerequisite = { focus = PRR_luis_ferre_wins_election }
+		#mutually_exclusive = { focus = PRR_adhere_to_southern_populism focus = PRR_more_conservatist_agenda }
+		x = -4
+		y = 1
+		relative_position_id = PRR_luis_ferre_wins_election
+		cost = 1
+	
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+		}
+
+		completion_reward = {
+			set_party_name = {
+				ideology = neutrality
+				long_name = PRR_new_progressive_party_neutrality_party_long
+				name = PRR_new_progressive_party_neutrality_party
+			}
+			set_party_name = {
+				ideology = longism
+				long_name = PRR_new_progressive_party_neutrality_party_long
+				name = PRR_new_progressive_party_neutrality_party
+			}
+			set_party_name = {
+				ideology = democratic
+				long_name = PRR_new_progressive_party_neutrality_party_long
+				name = PRR_new_progressive_party_neutrality_party
+			}
+			unlock_decision_tooltip = PRR_adopt_the_pnp_flag
+
+			country_event = {
+				id = PRR_ferre_presidency.1
+				hours = 0
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_manage_pr_iron_works
+		icon = GFX_focus_steel_ladle
+		prerequisite = { focus = PRR_kickstart_our_own_idustrialization_plan }
+		#mutually_exclusive = { focus = PRR_adhere_to_southern_populism focus = PRR_more_conservatist_agenda }
+		x = 2
+		y = 1
+		relative_position_id = PRR_kickstart_our_own_idustrialization_plan
+		cost = 10
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			has_completed_focus = PRR_subsidize_pr_iron_works
+		}
+
+		completion_reward = {
+			add_offsite_building = {
+				type = arms_factory
+				level = 2
+			}
+			add_offsite_building = {
+				type = industrial_complex
+				level = 1
+			}
+			add_resource = {
+				type = steel
+				amount = 4
+				state = 399
+			}
+			add_resource = {
+				type = aluminium
+				amount = 4
+				state = 399
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			swap_ideas = {
+				remove_idea = PRR_puerto_rico_iron_works_idea
+				add_idea = PRR_puerto_rico_iron_works_idea_2
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			custom_effect_tooltip = available_industrial_concern
+			show_ideas_tooltip = PRR_puerto_rico_iron_works_idea_2
+
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_ferres_oil_adventure
+		icon = GFX_focus_PER_oil_baron
+		prerequisite = { focus = PRR_manage_pr_iron_works }
+		#mutually_exclusive = { focus = PRR_adhere_to_southern_populism focus = PRR_more_conservatist_agenda }
+		x = 1
+		y = 1
+		relative_position_id = PRR_manage_pr_iron_works
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			has_country_flag = PRR_has_kickstarted_operation_bootstrap
+		}
+
+		completion_reward = {
+			add_resource = {
+				type = oil
+				amount = 4
+				state = 399
+			}
+
+			random_owned_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = fuel_silo
+					level = 1
+				}
+			}
+
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_oil_investment_payed_off
+		icon = GFX_focus_PER_increase_oil_sales
+		prerequisite = { focus = PRR_ferres_oil_adventure }
+		#mutually_exclusive = { focus = PRR_adhere_to_southern_populism focus = PRR_more_conservatist_agenda }
+		x = 0
+		y = 1
+		relative_position_id = PRR_ferres_oil_adventure
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			has_country_flag = PRR_has_kickstarted_operation_bootstrap
+		}
+
+		completion_reward = {
+			add_resource = {
+				type = oil
+				amount = 4
+				state = 399
+			}
+
+			random_owned_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = fuel_silo
+					level = 1
+				}
+			}
+
+			if = {
+				limit = { has_idea = PRR_great_depression_1 }
+
+				swap_ideas = {
+					remove_idea = PRR_great_depression_1
+					add_idea = PRR_great_depression_2
+				}
+			}
+			else_if = {
+				limit = { has_idea = PRR_great_depression_2 }
+
+				swap_ideas = {
+					remove_idea = PRR_great_depression_2
+					add_idea = PRR_great_depression_3
+				}
+			}
+			else_if = {
+				limit = { has_idea = PRR_great_depression_3 }
+
+				remove_ideas = PRR_great_depression_3
+			}
+
+
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_ferre_bailout_coffee_buisiness
+		icon = GFX_focus_BRA_coffee_crisis
+		prerequisite = { focus = PRR_aid_marins_industrialization }
+		#mutually_exclusive = { focus = PRR_adhere_to_southern_populism focus = PRR_more_conservatist_agenda }
+		x = -1
+		y = 1
+		relative_position_id = PRR_aid_marins_industrialization
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			has_country_flag = PRR_has_kickstarted_operation_bootstrap
+		}
+
+		completion_reward = {
+			add_offsite_building = {
+				type = industrial_complex
+				level = 1
+			}
+
+			add_ideas = PRR_coffee_exports
+
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_invest_in_local_farms
+		icon = GFX_focus_DEN_schleswigian_farmers
+		prerequisite = { focus = PRR_ferre_bailout_coffee_buisiness }
+		#mutually_exclusive = { focus = PRR_adhere_to_southern_populism focus = PRR_more_conservatist_agenda }
+		x = 0
+		y = 1
+		relative_position_id = PRR_ferre_bailout_coffee_buisiness
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			has_country_flag = PRR_has_kickstarted_operation_bootstrap
+		}
+
+		completion_reward = {
+			random_owned_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+			swap_ideas = {
+				remove_idea = PRR_coffee_exports
+				add_idea = PRR_plantation_economy_2
+			}
+
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_ferre_will_provide_jobs_for_the_unemployed
+		icon = GFX_focus_generic_full_employment
+		prerequisite = { focus = PRR_aid_marins_industrialization }
+		prerequisite = { focus = PRR_manage_pr_iron_works }
+		#mutually_exclusive = { focus = PRR_adhere_to_southern_populism focus = PRR_more_conservatist_agenda }
+		x = 1
+		y = 1
+		relative_position_id = PRR_aid_marins_industrialization
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			has_country_flag = PRR_has_kickstarted_operation_bootstrap
+		}
+
+		completion_reward = {
+			add_offsite_building = {
+				type = industrial_complex
+				level = 1
+			}
+			add_offsite_building = {
+				type = arms_factory
+				level = 1
+			}
+			if = {
+				limit = { has_idea = PRR_great_depression_1 }
+
+				swap_ideas = {
+					remove_idea = PRR_great_depression_1
+					add_idea = PRR_great_depression_2
+				}
+			}
+			else_if = {
+				limit = { has_idea = PRR_great_depression_2 }
+
+				swap_ideas = {
+					remove_idea = PRR_great_depression_2
+					add_idea = PRR_great_depression_3
+				}
+			}
+			else_if = {
+				limit = { has_idea = PRR_great_depression_3 }
+
+				remove_ideas = PRR_great_depression_3
+			}
+
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_rapid_industrial_development_efforts
+		icon = GFX_focus_generic_industry_investment
+		prerequisite = { focus = PRR_ferre_will_provide_jobs_for_the_unemployed }
+		#mutually_exclusive = { focus = PRR_adhere_to_southern_populism focus = PRR_more_conservatist_agenda }
+		x = 0
+		y = 1
+		relative_position_id = PRR_ferre_will_provide_jobs_for_the_unemployed
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			has_country_flag = PRR_has_kickstarted_operation_bootstrap
+		}
+
+		completion_reward = {
+			add_timed_idea = {
+				idea = PRR_rapid_industrial_ongoing_development
+				days = 150
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_ferre_successful_industrialization
+		icon = GFX_focus_generic_modernize_industry
+		prerequisite = { focus = PRR_invest_in_local_farms }
+		prerequisite = { focus = PRR_rapid_industrial_development_efforts }
+		prerequisite = { focus = PRR_oil_investment_payed_off }
+		#mutually_exclusive = { focus = PRR_adhere_to_southern_populism focus = PRR_more_conservatist_agenda }
+		x = 0
+		y = 1
+		relative_position_id = PRR_rapid_industrial_development_efforts
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			has_country_flag = PRR_has_kickstarted_operation_bootstrap
+			NOT = {
+				has_idea = PRR_rapid_industrial_ongoing_development
+			}
+		}
+
+		completion_reward = {
+			if = {
+				limit = { has_idea = PRR_great_depression_1 }
+
+				swap_ideas = {
+					remove_idea = PRR_great_depression_1
+					add_idea = PRR_great_depression_2
+				}
+			}
+			else_if = {
+				limit = { has_idea = PRR_great_depression_2 }
+
+				swap_ideas = {
+					remove_idea = PRR_great_depression_2
+					add_idea = PRR_great_depression_3
+				}
+			}
+			else_if = {
+				limit = { has_idea = PRR_great_depression_3 }
+
+				remove_ideas = PRR_great_depression_3
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_adhere_to_southern_populism
+		icon = GFX_focus_CHL_the_popular_freedom_alliance
+		prerequisite = { focus = PRR_ferres_own_party }
+		mutually_exclusive = { focus = PRR_stick_to_centrism focus = PRR_more_conservatist_agenda }
+		x = -4
+		y = 1
+		relative_position_id = PRR_ferres_own_party 
+		cost = 0
+	
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			always = false
+			is_in_faction = no
+		}
+
+		completion_reward = {
+			set_politics = {
+				ruling_party = longism
+				last_election = "1936.11.4"
+				election_frequency = 48
+				elections_allowed = yes
+			}
+			hidden_effect = {
+				set_temp_variable = {
+					var = PRR_teddy_the_third_wins_election_var
+					value = party_popularity@longism
+				}
+				multiply_temp_variable = {
+					var = PRR_teddy_the_third_wins_election_var
+					value = 0.50
+				}
+			}
+			custom_effect_tooltip = PRR_longism_popularity_adds_stability_tt 			
+			add_stability = PRR_teddy_the_third_wins_election_var
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_join_huey
+		icon = GFX_focus_SMS_reestablish_ties_with_long
+		prerequisite = { focus = PRR_adhere_to_southern_populism }
+		mutually_exclusive = { focus = PRR_ferres_own_foreign_policy focus = PRR_ferres_neutral_foreign_policy }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_adhere_to_southern_populism
+		cost = 1
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+	   	bypass = {
+			OR = {
+				ROOT = { NOT = { has_government = longism } }
+				SLA = {
+					OR = {
+						country_exists = no
+						is_in_faction_with = PRR
+					}
+				}
+			}
+		}
+
+		bypass_effect = {
+			IF = {
+				limit = {
+					PRR = {
+						is_in_faction_with = SLA
+					}
+				}
+				ROOT = {
+					add_ideas = {
+						SLA_hueys_influence
+					}
+				}
+			}
+		}
+
+		available = {
+			huey_is_leader_of_louisiana = yes
+			country_exists = SLA
+		}
+
+		completion_reward = {
+			add_ideas = {
+				SLA_hueys_influence
+			}
+			SLA = {
+			 	country_event = {
+					id  = PRR_ferre_presidency.2
+					hours = 12
+				}
+			} 
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_ferres_sharing_the_wealth
+		icon = GFX_focus_SLA_share_the_wealth
+		prerequisite = { focus = PRR_join_huey }
+		#mutually_exclusive = { focus = PRR_ferres_own_foreign_policy focus = PRR_ferres_neutral_foreign_policy }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_join_huey
+		cost = 14.3
+	
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+	   	bypass = {
+			OR = {
+				ROOT = { NOT = { has_government = longism } }
+				SLA = {
+					country_exists = no
+				}
+			}
+		}
+
+		available = {
+			huey_is_leader_of_louisiana = yes
+			PRR_got_rid_of_depression = yes
+			PRR = {
+				is_in_faction_with = SLA
+			}
+			country_exists = SLA
+		}
+
+		completion_reward = {
+        	add_ideas = SFL_share_the_wealth_program
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_ferres_sharing_the_knowledge
+		icon = GFX_goal_tfv_generic_tech_sharing
+		prerequisite = { focus = PRR_ferres_sharing_the_wealth }
+		#prerequisite = { focus = PRR_philatrophist_unniversity }
+		#mutually_exclusive = { focus = PRR_ferres_own_foreign_policy focus = PRR_ferres_neutral_foreign_policy }
+		x = 1
+		y = 1
+		relative_position_id =  PRR_ferres_sharing_the_wealth
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+	   	bypass = {
+			OR = {
+				ROOT = { NOT = { has_government = longism } }
+				SLA = {
+					country_exists = no
+				}
+			}
+		}
+
+		available = {
+			huey_is_leader_of_louisiana = yes
+			PRR_no_more_illiteracy_rate = yes
+			PRR = {
+				is_in_faction_with = SLA
+			}
+			country_exists = SLA
+		}
+
+		completion_reward = {
+			every_country = {
+				limit = {
+					OR = {
+						is_in_faction_with = PRR
+						is_in_faction_with = SLA
+						original_tag = PRR
+					}
+				}
+				add_ideas = {
+					PRR_sharing_the_knowledge
+				}
+			}
+			add_popularity = {
+				ideology = longism
+				popularity = 0.15	
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_ferres_sharing_the_land
+		icon = GFX_focus_generic_farmland
+		prerequisite = { focus = PRR_ferres_sharing_the_wealth }
+		#prerequisite = { focus = PRR_ferres_sharing_the_knowledge }
+		#mutually_exclusive = { focus = PRR_ferres_own_foreign_policy focus = PRR_ferres_neutral_foreign_policy }
+		x = -1
+		y = 1
+		relative_position_id =  PRR_ferres_sharing_the_wealth
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+	   	bypass = {
+			OR = {
+				ROOT = { NOT = { has_government = longism } }
+				SLA = {
+					country_exists = no
+				}
+			}
+		}
+
+		available = {
+			huey_is_leader_of_louisiana = yes
+			PRR = {
+				is_in_faction_with = SLA
+			}
+			country_exists = SLA
+		}
+
+		completion_reward = {
+			random_owned_state = {
+				add_extra_state_shared_building_slots = 2 
+			}
+
+			IF = {
+				limit = {
+					has_idea = agrarian_economy
+				}
+				swap_ideas = {
+					remove_idea = agrarian_economy
+					add_idea = modest_commerial_industries
+				}
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_ferres_sharing_the_oil
+		icon = GFX_focus_PER_invite_oil_nations
+		prerequisite = { focus = PRR_ferres_sharing_the_land }
+		#prerequisite = { focus = PRR_ferres_oil_adventure }
+		#mutually_exclusive = { focus = PRR_ferres_own_foreign_policy focus = PRR_ferres_neutral_foreign_policy }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_ferres_sharing_the_land
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+	   	bypass = {
+			OR = {
+				ROOT = { NOT = { has_government = longism } }
+				SLA = {
+					country_exists = no
+					is_in_faction_with = PRR
+				}
+			}
+		}
+
+		available = {
+			huey_is_leader_of_louisiana = yes
+			PRR = {
+				is_in_faction_with = SLA
+			}
+			country_exists = SLA
+		}
+
+		completion_reward = {
+			every_country = {
+				limit = {
+					OR = {
+						is_in_faction_with = PRR
+						is_in_faction_with = SLA
+						original_tag = PRR
+					}
+				}
+				add_ideas = {
+					PRR_sharing_the_oil
+				}
+			}
+
+			hidden_effect = {
+				add_popularity = {
+					ideology = longism
+					popularity = 0.15	
+				}
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_ferres_sharing_the_nuclear_knowledge
+		icon = GFX_focus_generic_nuclear_development
+		#prerequisite = { focus = PRR_ferres_sharing_the_oil }
+		prerequisite = { focus = PRR_ferres_sharing_the_knowledge }
+		#mutually_exclusive = { focus = PRR_ferres_own_foreign_policy focus = PRR_ferres_neutral_foreign_policy }
+		x = 2
+		y = 0
+		relative_position_id =  PRR_ferres_sharing_the_oil
+		cost = 10
+	
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+	   	bypass = {
+			OR = {
+				ROOT = { NOT = { has_government = longism } }
+				SLA = {
+					country_exists = no
+				}
+			}
+		}
+
+		available = {
+			huey_is_leader_of_louisiana = yes
+			PRR_no_more_illiteracy_rate = yes
+			PRR = {
+				is_in_faction_with = SLA
+				has_idea = PRR_nuclear_research
+			}
+			country_exists = SLA
+		}
+
+		completion_reward = {
+			every_country = {
+				limit = {
+					NOT = {
+						original_tag = PRR
+					}
+					OR = {
+						is_in_faction_with = PRR
+						is_in_faction_with = SLA
+					}
+				}
+				add_ideas = {
+					PRR_nuclear_research
+				}
+			}
+
+			IF = {
+				limit = {
+					NOT = {
+						has_idea = PRR_nuclear_research
+					}
+				}
+				custom_effect_tooltip = PRR_nuclear_sharing_tt
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_purchase_hueys_ships
+		icon = GFX_focus_generic_navy_battleship2
+		prerequisite = { focus = PRR_join_huey }
+		#mutually_exclusive = { focus = PRR_ferres_own_foreign_policy focus = PRR_ferres_neutral_foreign_policy }
+		x = 2
+		y = 1
+		relative_position_id =  PRR_join_huey
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+	   	bypass = {
+			OR = {
+				ROOT = { NOT = { has_government = longism } }
+				SLA = {
+					country_exists = no
+				}
+			}
+		}
+
+		available = {
+			huey_is_leader_of_louisiana = yes
+			PRR = {
+				is_in_faction_with = SLA
+			}
+			country_exists = SLA
+		}
+
+		completion_reward = {
+			SLA = {
+				add_offsite_building = {
+					type = industrial_complex
+					level = 1
+				}
+				add_offsite_building = {
+					type = arms_factory
+					level = 1
+				}
+				add_offsite_building = {
+               		type = dockyard
+               	 	level = 2
+            	}
+
+				hidden_effect = {
+					add_political_power = 50
+				}
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+			random_core_state = {
+				add_building_construction = {
+					type = industrial_complex
+					level = -1
+				}
+			}
+			random_core_state = {
+				add_building_construction = {
+					type = arms_factory
+					level = -3
+				}
+			}
+			add_offsite_building = {
+                type = dockyard
+                level = 2
+            }
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			custom_effect_tooltip = PRR_hueys_ships_purchase_tt
+
+			hidden_effect = {
+				PRR = {
+					load_oob = "ENG_destroyers_for_bases_mtg"
+				}
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_peg_pr_peso_to_louis_dollar
+		icon = GFX_focus_PHI_uncouple_the_peso_and_dollar
+		prerequisite = { focus = PRR_join_huey }
+		mutually_exclusive = { focus = PRR_adopt_the_louisiana_dollar }
+		x = -4
+		y = 1
+		relative_position_id =  PRR_join_huey
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+	   	bypass = {
+			OR = {
+				ROOT = { NOT = { has_government = longism } }
+				SLA = {
+					country_exists = no
+				}
+			}
+		}
+
+		available = {
+			huey_is_leader_of_louisiana = yes
+			has_country_flag = PRR_re_established_bank_of_pr
+			country_exists = SLA
+			PRR = {
+				is_in_faction_with = SLA
+			}
+		}
+
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = PRR_puerto_rican_peso
+				add_idea = PRR_pegging_pr_peso_to_louisiana_dollar
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_adopt_the_louisiana_dollar
+		icon = GFX_focus_louisiana_dollar
+		prerequisite = { focus = PRR_join_huey }
+		mutually_exclusive = { focus = PRR_peg_pr_peso_to_louis_dollar  }
+		x = -2
+		y = 1
+		relative_position_id =  PRR_join_huey
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+	   	bypass = {
+			OR = {
+				ROOT = { NOT = { has_government = longism } }
+				SLA = {
+					country_exists = no
+				}
+			}
+		}
+
+		available = {
+			huey_is_leader_of_louisiana = yes
+			PRR_louis_or_other_has_dollar_adopted = yes
+			country_exists = SLA
+			PRR = {
+				is_in_faction_with = SLA
+			}
+		}
+
+		completion_reward = {
+			IF = {
+				limit = {
+					has_idea = PRR_puerto_rican_peso
+				}
+				swap_ideas = {
+					remove_idea = PRR_puerto_rican_peso
+					add_idea = SLA_louisiana_dollar
+				}
+			}
+			Else = {
+				add_ideas = {
+					SLA_louisiana_dollar
+				}
+			}
+
+			custom_effect_tooltip = PRR_prevent_pr_bank_decision_tt
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_louisiana_investment
+		icon = GFX_focus_generic_steel_mill
+		prerequisite = { focus = PRR_peg_pr_peso_to_louis_dollar focus = PRR_adopt_the_louisiana_dollar }
+		#mutually_exclusive = { focus = PRR_peg_pr_peso_to_louis_dollar  }
+		x = 1
+		y = 1
+		relative_position_id =  PRR_peg_pr_peso_to_louis_dollar
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+	   	bypass = {
+			OR = {
+				ROOT = { NOT = { has_government = longism } }
+				SLA = {
+					country_exists = no
+				}
+			}
+		}
+
+		available = {
+			huey_is_leader_of_louisiana = yes
+			country_exists = SLA
+			PRR = {
+				is_in_faction_with = SLA
+			}
+			SLA = {
+				OR = {
+					has_completed_focus = SLA_New_Orleans_steel_works
+					has_completed_focus = SLA_Batton_Rouge_Steel_Works
+				}
+			}
+		}
+
+		completion_reward = {
+			SLA = {
+				add_political_power = 100
+			}
+			add_political_power = -100
+			add_resource = {
+				type = steel
+				amount = 15
+				state = 399
+			}
+
+			add_offsite_building = {
+				type = industrial_complex
+				level = 2
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_hueys_caribbean_destination
+		icon = GFX_focus_SMS_reestablish_ties_with_long
+		prerequisite = { focus = PRR_louisiana_investment }
+		#mutually_exclusive = { focus = PRR_peg_pr_peso_to_louis_dollar  }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_louisiana_investment
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+	   	bypass = {
+			OR = {
+				ROOT = { NOT = { has_government = longism } }
+				SLA = {
+					country_exists = no
+				}
+			}
+		}
+
+		available = {
+			huey_is_leader_of_louisiana = yes
+			country_exists = SLA
+			PRR = {
+				is_in_faction_with = SLA
+			}
+		}
+
+		completion_reward = {
+			add_offsite_building = {
+				type = industrial_complex
+				level = 2
+			}
+
+            PRR = {
+				add_timed_idea = { 
+					idea = SLA_hueyes_help  
+					days = 600 
+				}  
+            }
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_stick_to_centrism
+		icon = GFX_goal_generic_neutrality_focus
+		prerequisite = { focus = PRR_ferres_own_party }
+		mutually_exclusive = { focus = PRR_adhere_to_southern_populism focus = PRR_more_conservatist_agenda }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_ferres_own_party 
+		cost = 0
+	
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			always = false
+		}
+
+		completion_reward = {
+			hidden_effect = {
+				set_temp_variable = {
+					var = PRR_teddy_the_third_wins_election_var
+					value = party_popularity@neutrality
+				}
+				multiply_temp_variable = {
+					var = PRR_teddy_the_third_wins_election_var
+					value = 0.50
+				}
+			}
+			custom_effect_tooltip = PRR_neutrality_popularity_adds_stability_tt 			
+			add_stability = PRR_teddy_the_third_wins_election_var
+		} 
+		
+	}
+
+
+	focus = {
+		id = PRR_more_conservatist_agenda
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = PRR_ferres_own_party }
+		mutually_exclusive = { focus = PRR_adhere_to_southern_populism focus = PRR_stick_to_centrism }
+		x = 3
+		y = 1
+		relative_position_id =  PRR_ferres_own_party 
+		cost = 0
+	
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			always = false
+		}
+
+		completion_reward = {
+			set_politics = {
+				ruling_party = democratic
+				last_election = "1936.11.4"
+				election_frequency = 48
+				elections_allowed = yes
+			}
+			hidden_effect = {
+				set_temp_variable = {
+					var = PRR_conservative_agenda_luis_a_ferre
+					value = party_popularity@democratic
+				}
+				multiply_temp_variable = {
+					var = PRR_conservative_agenda_luis_a_ferre
+					value = 0.50
+				}
+			}
+			custom_effect_tooltip = PRR_democratic_popularity_adds_stability_tt 			
+			add_stability = PRR_conservative_agenda_luis_a_ferre
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_foreign_intervention
+		icon = GFX_focus_BRA_north_and_south_america
+		prerequisite = { focus = PRR_luis_ferre_wins_election focus = PRR_republican_union_victory }
+		mutually_exclusive = { focus = PRR_good_neighbor_policy }
+		x = 10
+		y = 1
+		relative_position_id =  PRR_luis_ferre_wins_election
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			OR = {
+				NOT = {
+					has_idea = neutrality_idea
+				}
+				AND = {
+					has_idea = neutrality_idea
+					has_army_manpower = { size > 499999 }
+				}
+			}
+			PRR_got_rid_of_depression = yes
+		}
+
+		completion_reward = {
+			IF = {
+				limit = {
+					has_idea = neutrality_idea
+				}
+				remove_ideas = neutrality_idea
+			}
+			add_ideas = PRR_intervention_in_the_americas
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_ferre_aids_mexican_federalists
+		icon = GFX_focus_mex_jefe_maximo
+		prerequisite = { focus = PRR_foreign_intervention }
+		#mutually_exclusive = { focus = PRR_join_huey focus = PRR_ferres_own_foreign_policy }
+		x = -1
+		y = 1
+		relative_position_id =  PRR_foreign_intervention
+		cost = 4
+	
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			NOT = {
+				has_idea = neutrality_idea
+			}
+		}
+
+		completion_reward = {
+			add_relation_modifier = {
+				target = MEX
+				modifier  = ETH_support_spain_static_modifier
+			}
+			add_relation_rule_override = {
+				target = MEX
+				can_send_volunteers = yes 
+			}
+			MEX = {
+				add_manpower = 1000
+           		add_equipment_to_stockpile = { 
+           			type = infantry_equipment
+            		amount = 5000
+           			producer = PRR
+            	}
+				add_timed_idea = { 
+					idea = PRR_puerto_rican_attache
+					days = 500
+				}
+			}
+            PRR = {
+				add_timed_idea = { 
+					idea = PRR_helping_the_mex_federalists  
+					days = 500
+				}  
+            }
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_crush_the_cristeros
+		icon = GFX_focus_mex_triumph_over_the_cristeros
+		prerequisite = { focus = PRR_ferre_aids_mexican_federalists }
+		#mutually_exclusive = { focus = PRR_join_huey focus = PRR_ferres_own_foreign_policy }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_ferre_aids_mexican_federalists
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			NOT = {
+				has_idea = neutrality_idea
+			}
+		}
+
+		bypass = {
+			MDC = {
+				OR = {
+					country_exists = no
+					has_capitulated = yes
+				}
+			}
+		}
+
+		completion_reward = {
+			PRR = {
+				create_wargoal = {
+					target = MDC
+					type = annex_everything
+				}
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_demand_return_of_virgin_islands
+		icon = GFX_focus_ARG_improving_the_islands
+		prerequisite = { focus = PRR_foreign_intervention }
+		#mutually_exclusive = { focus = PRR_join_huey focus = PRR_ferres_own_foreign_policy }
+		x = 1
+		y = 1
+		relative_position_id =  PRR_foreign_intervention
+		cost = 4
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			NOT = {
+				has_idea = neutrality_idea
+			}
+		}
+
+		bypass = {
+			UAF = {
+				country_exists = no
+			}
+			owns_state = 483
+		}
+
+		bypass_effect = {
+			IF = {
+				limit = {
+					ROOT = {
+						owns_state = 483
+					}
+				}
+				483 = {
+					add_compliance = 15
+					add_resistance = -5
+				}
+			}
+		}
+
+		completion_reward = {
+
+			every_other_country = {
+				limit = {
+					owns_state = 483
+				}
+				country_event = { id = PRR_junta.8 hours = 2 random_hours = 1 }
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_good_neighbor_policy
+		icon = GFX_focus_generic_south_america
+		mutually_exclusive = { focus = PRR_foreign_intervention }
+		prerequisite = { focus = PRR_luis_ferre_wins_election focus = PRR_republican_union_victory }
+		x = 14
+		y = 1
+		relative_position_id =  PRR_luis_ferre_wins_election
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			OR = {
+				NOT = {
+					has_idea = neutrality_idea
+				}
+				AND = {
+					has_idea = neutrality_idea
+					has_army_manpower = { size > 499999 }
+				}
+			}
+			PRR_got_rid_of_depression = yes
+		}
+
+		completion_reward = {
+			IF = {
+				limit = {
+					has_idea = neutrality_idea
+				}
+				remove_ideas = neutrality_idea
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_closer_ties_with_usa_states
+		icon = GFX_focus_generic_befriend_usa
+		prerequisite = { focus = PRR_good_neighbor_policy }
+		x = -1
+		y = 1
+		relative_position_id =  PRR_good_neighbor_policy
+		cost = 3
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+		}
+
+		completion_reward = {
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_closer_ties_with_caribbean_states
+		icon = GFX_focus_generic_befriend_chile
+		prerequisite = { focus = PRR_good_neighbor_policy }
+		x = 1
+		y = 1
+		relative_position_id = PRR_good_neighbor_policy
+		cost = 3
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+		}
+
+		completion_reward = {
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_republican_union_victory
+		icon = GFX_focus_AUS_the_right_to_self_determination
+		prerequisite = { focus = PRR_first_puerto_rican_national_election }
+		mutually_exclusive = { focus = PRR_teddy_the_third_wins_election focus = PRR_luis_ferre_wins_election focus = PRR_liberal_victory focus = PRR_socialist_victory focus = PRR_communist_victory focus = PRR_nationalist_victory }
+		x = 17
+		y = 0
+		relative_position_id =  PRR_luis_ferre_wins_election
+		cost = 0
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			always = false
+			has_country_flag = PRR_campaigned_for_republican_union_party
+		}
+
+		completion_reward = {
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_liberal_victory
+		icon = GFX_focus_generic_blue_flags
+		prerequisite = { focus = PRR_first_puerto_rican_national_election }
+		mutually_exclusive = { focus = PRR_teddy_the_third_wins_election focus = PRR_republican_union_victory focus = PRR_luis_ferre_wins_election focus = PRR_socialist_victory focus = PRR_communist_victory focus = PRR_nationalist_victory }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_first_puerto_rican_national_election
+		cost = 0
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			always = false
+			has_country_flag = PRR_campaigned_for_liberal_party
+		}
+
+		completion_reward = {
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_socialist_victory
+		icon = GFX_focus_generic_red_flags
+		prerequisite = { focus = PRR_first_puerto_rican_national_election }
+		mutually_exclusive = { focus = PRR_teddy_the_third_wins_election focus = PRR_republican_union_victory focus = PRR_luis_ferre_wins_election focus = PRR_liberal_victory focus = PRR_communist_victory focus = PRR_nationalist_victory }
+		x = 2
+		y = 0
+		relative_position_id =  PRR_liberal_victory
+		cost = 0
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			always = false
+			has_country_flag = PRR_campaigned_for_socialist_workers_party
+		}
+
+		completion_reward = {
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_communist_victory
+		icon = GFX_focus_generic_communist
+		prerequisite = { focus = PRR_first_puerto_rican_national_election }
+		mutually_exclusive = { focus = PRR_teddy_the_third_wins_election focus = PRR_republican_union_victory focus = PRR_luis_ferre_wins_election focus = PRR_liberal_victory focus = PRR_socialist_victory focus = PRR_nationalist_victory }
+		x = 2
+		y = 0
+		relative_position_id =  PRR_socialist_victory
+		cost = 0
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			always = false
+			has_country_flag = PRR_campaigned_for_communist_party
+		}
+
+		completion_reward = {
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_nationalist_victory
+		icon = GFX_focus_generic_fascist_propaganda
+		prerequisite = { focus = PRR_first_puerto_rican_national_election }
+		mutually_exclusive = { focus = PRR_teddy_the_third_wins_election focus = PRR_republican_union_victory focus = PRR_luis_ferre_wins_election focus = PRR_liberal_victory focus = PRR_socialist_victory focus = PRR_communist_victory }
+		x = 2
+		y = 0
+		relative_position_id =  PRR_communist_victory
+		cost = 0
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			always = false
+			has_country_flag = PRR_campaigned_for_nationalist_party
+		}
+
+		completion_reward = {
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_organize_the_blackshirts
+		icon = GFX_focus_eng_organise_the_blackshirts
+		prerequisite = { focus = PRR_nationalist_victory }
+		#mutually_exclusive = { focus = PRR_teddy_the_third_wins_election focus = PRR_republican_union_victory focus = PRR_luis_ferre_wins_election focus = PRR_liberal_victory focus = PRR_socialist_victory focus = PRR_communist_victory }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_nationalist_victory
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+		}
+
+		completion_reward = {
+			set_technology = { blackshirt_assault_battalion_tech = 1 }
+
+			PRR_Juan_Antonio_Corretjer_Montes = {
+				add_corps_commander_role = {
+					trait = { militias_officer urban_assault_specialist }
+					skill = 1
+					attack_skill = 1
+					defense_skill = 1
+					planning_skill = 2
+					logistics_skill = 2
+				}
+			}
+			PRR_Raimundo_Diaz_Pacheco = {
+				add_corps_commander_role = {
+					trait = { militias_officer urban_assault_specialist }
+					skill = 1
+					attack_skill = 1
+					defense_skill = 1
+					planning_skill = 2
+					logistics_skill = 2
+				}
+			}
+			PRR_Tomas_Lopez_De_Victoria = {
+				add_corps_commander_role = {
+					trait = { militias_officer urban_assault_specialist }
+					skill = 1
+					attack_skill = 1
+					defense_skill = 1
+					planning_skill = 2
+					logistics_skill = 2
+				}
+			}
+			PRR_Blanca_Canales_Torresola = {
+				add_corps_commander_role = {
+					trait = { militias_officer urban_assault_specialist }
+					skill = 1
+					attack_skill = 1
+					defense_skill = 1
+					planning_skill = 2
+					logistics_skill = 2
+				}
+			}
+			PRR_Daniel_Santos_Betancourt = {
+				add_corps_commander_role = {
+					trait = { militias_officer }
+					skill = 1
+					attack_skill = 1
+					defense_skill = 1
+					planning_skill = 2
+					logistics_skill = 2
+				}
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_mobilize_the_blackshirts
+		icon = GFX_focus_ITA_blackshirts
+		prerequisite = { focus = PRR_organize_the_blackshirts }
+		#mutually_exclusive = { focus = PRR_teddy_the_third_wins_election focus = PRR_republican_union_victory focus = PRR_luis_ferre_wins_election focus = PRR_liberal_victory focus = PRR_socialist_victory focus = PRR_communist_victory }
+		x = -1
+		y = 1
+		relative_position_id =  PRR_organize_the_blackshirts
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+		}
+
+		completion_reward = {
+			add_ideas = {
+				PRR_cadets_of_the_republic
+			}
+
+			custom_effect_tooltip = PRR_blackshirts_spawned_tt
+			hidden_effect = {
+				load_oob = PRR_blackshirt_units
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_integrate_the_blackshirts
+		icon = GFX_focus_HUN_legacy_of_the_black_legion
+		prerequisite = { focus = PRR_organize_the_blackshirts }
+		#mutually_exclusive = { focus = PRR_teddy_the_third_wins_election focus = PRR_republican_union_victory focus = PRR_luis_ferre_wins_election focus = PRR_liberal_victory focus = PRR_socialist_victory focus = PRR_communist_victory }
+		x = 1
+		y = 1
+		relative_position_id =  PRR_organize_the_blackshirts
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+		}
+
+		completion_reward = {
+			add_manpower = 10000
+          	add_equipment_to_stockpile = { 
+           		type = infantry_equipment
+            	amount = 5000
+           		producer = PRR
+            }
+          	add_equipment_to_stockpile = { 
+           		type = support_equipment
+            	amount = 5000
+           		producer = PRR
+            }
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_army_training
+		icon = GFX_focus_IRQ_royal_iraqi_army_alt
+		#prerequisite = { focus = PUE_the_insular_government_of_puerto_rico }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = 10
+		y = 0
+		relative_position_id =  PRR_oust_blanton_winship
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			army_experience = 15
+			add_war_support = 0.05
+			add_offsite_building = {
+				type = arms_factory
+				level = 1
+			}
+
+			add_doctrine_cost_reduction = {
+				name = land_doc_bonus
+				cost_reduction = 0.25
+				uses = 1
+				category = land_doctrine
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_more_national_guard_funds
+		icon = GFX_focus_CZE_state_defense_guard
+		prerequisite = { focus = PRR_army_training }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_army_training
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_MANPOWER }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			add_manpower = 5000
+			add_offsite_building = {
+				type = arms_factory
+				level = 1
+			}
+			swap_ideas = {
+				remove_idea = PRR_national_guard_1
+				add_idea = PRR_national_guard_2
+			}
+
+			hidden_effect = {
+				country_event = {
+					id = PRR_army.1 # Camps las casas upgraded
+					days = 90
+					random_days = 30
+				}
+				country_event = {
+					id = PRR_army.2 # National guard upgrades to state guard
+					days = 400
+					random_days = 120
+				}
+			}
+		} 
+	}
+
+	focus = {
+		id = PRR_expand_army_intelligence
+		icon = GFX_goal_generic_intelligence_exchange
+		prerequisite = { focus = PRR_army_training }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = -4
+		y = 1
+		relative_position_id =  PRR_army_training
+		cost = 4.3
+	
+		search_filters = { FOCUS_FILTER_MANPOWER }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+
+			IF = {
+				limit = {
+					has_intelligence_agency = no
+				}
+				create_intelligence_agency = yes
+				custom_effect_tooltip = generic_skip_one_line_tt
+			}
+
+			IF = {
+				limit = {
+					has_dlc = "La Resistance"
+				}
+				add_ideas = PRR_office_of_strategic_services_lar
+			}
+			Else = {
+				add_ideas = PRR_office_of_strategic_services
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_subsidize_pr_iron_works
+		icon = GFX_focus_steel_ladle
+		prerequisite = { focus = PRR_army_training }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = -2
+		y = 1
+		relative_position_id =  PRR_army_training
+		cost = 10
+	
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			add_offsite_building = {
+				type = arms_factory
+				level = 2
+			}
+			add_offsite_building = {
+				type = industrial_complex
+				level = 1
+			}
+			add_resource = {
+				type = steel
+				amount = 4
+				state = 399
+			}
+			add_resource = {
+				type = aluminium
+				amount = 4
+				state = 399
+			}
+
+			custom_effect_tooltip = available_industrial_concern
+			show_ideas_tooltip = PRR_puerto_rico_iron_works_idea
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_scavenge_american_equipment
+		icon = GFX_focus_PHI_small_arms_and_artillery_requisition
+		prerequisite = { focus = PRR_army_training }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = 2
+		y = 1
+		relative_position_id =  PRR_army_training
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+          	add_equipment_to_stockpile = { 
+           		type = infantry_equipment
+            	amount = 10000
+           		producer = USA
+            }
+          	add_equipment_to_stockpile = { 
+           		type = support_equipment
+            	amount = 5000
+           		producer = USA
+            }
+          	add_equipment_to_stockpile = { 
+           		type = artillery_equipment
+            	amount = 1000
+           		producer = USA
+            }
+			add_equipment_to_stockpile = { 
+				type = motorized_equipment
+				amount = 100
+				produce = USA
+			}
+          	add_equipment_to_stockpile = { 
+           		type = train_equipment
+            	amount = 10
+           		producer = USA
+            }
+
+			hidden_effect = {
+				IF = {
+					Limit = {
+						NOT = {
+							has_country_leader = {
+								character = PRR_Luis_Raul_Esteves
+								ruling_only = yes
+							}
+						}
+					}
+					country_event = {
+						id = PRR_army.3 # wb national guard equipment?
+						days = 14
+						random_days = 30
+					}
+				}
+			}
+		} 
+	}
+
+	focus = {
+		id = PRR_women_army_corps
+		icon = GFX_focus_generic_women_in_military
+		prerequisite = { focus = PRR_army_training }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = 4
+		y = 1
+		relative_position_id =  PRR_army_training
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_MANPOWER }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			any_country = {
+				has_war_with = ROOT
+			}
+			has_civil_war = false
+		}
+
+		completion_reward = {
+			add_manpower = 1000
+
+			PRR_Carmen_Contreras_Bozak = {
+				add_corps_commander_role = {
+					skill = 1
+					attack_skill = 2
+					defense_skill = 2
+					planning_skill = 1
+					logistics_skill = 1
+				}
+			}
+
+			add_ideas = MCH_female_nursing_corps
+			add_tech_bonus = {
+				name = MCH_female_nursing_corps
+				uses = 1
+				bonus = 0.50
+				category = hospital_tech
+			}
+		} 
+	}
+
+	focus = {
+		id = PRR_expand_military_academies
+		icon = GFX_focus_generic_military_academy
+		prerequisite = { focus = PRR_more_national_guard_funds }
+		#mutually_exclusive = { focus = PRR_a_quantity_army }
+		x = -3
+		y = 1
+		relative_position_id =  PRR_more_national_guard_funds
+		cost = 7.2
+	
+		search_filters = {  FOCUS_FILTER_RESEARCH }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+
+			random_army_leader = {
+				add_skill_level = 1
+			}
+			random_army_leader = {
+				add_skill_level = 1
+			}
+
+			add_breakthrough_progress = {
+				specialization = specialization_land
+				value = 0.25
+			}
+		} 
+	}
+
+	focus = {
+		id = PRR_build_military_research_facility
+		icon = GFX_focus_NORDIC_dem_capstone_research
+		prerequisite = { focus = PRR_expand_military_academies }
+		#mutually_exclusive = { focus = PRR_a_quantity_army }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_expand_military_academies
+		cost = 7.2
+	
+		search_filters = {  FOCUS_FILTER_RESEARCH }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+
+			add_research_slot = 1
+
+			add_breakthrough_progress = {
+				specialization = specialization_land
+				value = 0.25
+			}
+
+			random_owned_state = {
+				add_building_construction = {
+					type = land_facility
+					level = 1
+				}
+			}
+		} 
+	}
+
+	focus = {
+		id = PRR_a_quality_army
+		icon = GFX_focus_generic_heavy_tank
+		prerequisite = { focus = PRR_more_national_guard_funds }
+		mutually_exclusive = { focus = PRR_a_quantity_army }
+		x = -1
+		y = 1
+		relative_position_id =  PRR_more_national_guard_funds
+		cost = 5
+	
+		search_filters = {  FOCUS_FILTER_RESEARCH }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = armor_bonus
+				bonus = 1.0
+				uses = 2
+				category = armor
+			}
+
+			army_experience = 10
+			add_doctrine_cost_reduction = {
+				name = land_doc_bonus
+				cost_reduction = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+
+			add_breakthrough_progress = {
+				specialization = specialization_land
+				value = 0.1
+			}
+		} 
+	}
+
+	focus = {
+		id = PRR_a_quantity_army
+		icon = GFX_focus_PRC_develop_the_army
+		prerequisite = { focus = PRR_more_national_guard_funds }
+		mutually_exclusive = { focus = PRR_a_quality_army }
+		x = 1
+		y = 1
+		relative_position_id =  PRR_more_national_guard_funds
+		cost = 5
+	
+		search_filters = {  FOCUS_FILTER_RESEARCH }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = infantry_bonus
+				bonus = 1.0
+				uses = 2
+				category = infantry_weapons
+			}	
+			add_tech_bonus = {
+				name = support_bonus
+				bonus = 1.0
+				uses = 2
+				category = support_tech
+			}	
+			
+			army_experience = 10
+			add_doctrine_cost_reduction = {
+				name = land_doc_bonus
+				cost_reduction = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+			
+			add_breakthrough_progress = {
+				specialization = specialization_land
+				value = 0.1
+			}
+		} 
+	}
+
+	focus = {
+		id = PRR_upgrade_logistics_and_supply
+		icon = GFX_focus_generic_railroad
+		prerequisite = { focus = PRR_a_quality_army focus = PRR_a_quantity_army }
+		#mutually_exclusive = { focus = PRR_a_quantity_army }
+		x = 1
+		y = 1
+		relative_position_id =  PRR_a_quality_army
+		cost = 7.2
+	
+		search_filters = {  FOCUS_FILTER_RESEARCH }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = motorized_bonus
+				bonus = 1.0
+				uses = 2
+				technology = motorised_infantry
+			}
+			random_army_leader = {
+				add_trait = {
+					trait = logistics_wizard
+				}
+			}
+			add_ideas = PRR_supply_and_logistics
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			#if = {
+				#limit = {
+					#NOT = { has_tech = railway_gun }
+				#}
+				#set_technology = { railway_gun = 1 }
+			#}
+			else_if = {
+				limit = {
+					has_dlc = "No Step Back"
+				}
+				create_railway_gun = {
+					equipment = railway_gun_equipment_1
+					name = "14-Inch/50-Caliber Railway Gun MK2"
+				}
+			}
+		} 
+	}
+
+	focus = {
+		id = PRR_artillery_support
+		icon = GFX_goal_generic_army_artillery2
+		prerequisite = { focus = PRR_a_quantity_army }
+		#mutually_exclusive = { focus = PRR_a_quantity_army }
+		x = 1
+		y = 1
+		relative_position_id =  PRR_a_quantity_army
+		cost = 5
+	
+		search_filters = {  FOCUS_FILTER_RESEARCH }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = artillery_bonus
+				bonus = 1.0
+				uses = 2
+				category = artillery
+			}	
+
+			add_breakthrough_progress = {
+				specialization = specialization_land
+				value = 0.1
+			}
+			random_army_leader = {
+				add_trait = {
+					trait = bearer_of_artillery
+				}
+			}
+			add_ideas = PRR_artillery_force
+		} 
+	}
+
+	focus = {
+		id = PRR_expert_tank_warfare
+		icon = GFX_goal_generic_army_tanks
+		prerequisite = { focus = PRR_a_quality_army  }
+		#mutually_exclusive = { focus = PRR_a_quality_army }
+		x = 0
+		y = 2
+		relative_position_id =  PRR_a_quality_army 
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = land_doc_bonus
+				cost_reduction = 0.50
+				uses = 1
+				category = land_doctrine
+			}
+			random_army_leader = {
+				add_trait = {
+					trait = panzer_leader
+				}
+			}
+			add_ideas = PRR_tank_force
+		} 
+	}
+
+	focus = {
+		id = PRR_men_in_mass_droves
+		icon = GFX_focus_generic_army_attack
+		prerequisite = { focus = PRR_a_quantity_army  }
+		#mutually_exclusive = { focus = PRR_a_quality_army }
+		x = 0
+		y = 2
+		relative_position_id =  PRR_a_quantity_army 
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			add_doctrine_cost_reduction = {
+				name = land_doc_bonus
+				cost_reduction = 0.50
+				uses = 1
+				category = land_doctrine
+			}
+			add_mastery_bonus = {
+				name = mass_assault
+				bonus = 0.1
+				days = 365
+				grand_doctrine = mass_assault
+			}
+			random_army_leader = {
+				add_trait = {
+					trait = skilled_staffer
+				}
+			}
+			add_ideas = PRR_mass_men_drive
+		} 
+	}
+
+	focus = {
+		id = PRR_establish_cavalry_corps
+		icon = GFX_goal_generic_cavalry
+		prerequisite = { focus = PRR_upgrade_logistics_and_supply }
+		#mutually_exclusive = { focus = PRR_a_quantity_army }
+		x = 0
+		y = 2
+		relative_position_id =  PRR_upgrade_logistics_and_supply
+		cost = 5
+	
+		search_filters = {  FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			army_experience = 10
+			random_army_leader = {
+				add_trait = {
+					trait = cavalry_officer
+				}
+			}
+			add_ideas = { PRR_cavalry_force }
+		} 
+	}
+
+	focus = {
+		id = PRR_rain_forest_special_forces_training
+		icon = GFX_focus_CHL_expand_the_forestry
+		prerequisite = { focus = PRR_more_national_guard_funds }
+		mutually_exclusive = { focus = PRR_inner_mountain_special_forces_training }
+		x = 3
+		y = 1
+		relative_position_id =  PRR_more_national_guard_funds
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			PRR = {
+				unlock_subunit = rangers_support
+			}
+			add_tech_bonus = {
+				name = special_forces_bonus
+				bonus = 1.0
+				uses = 1
+				technology = rangers_tech
+				technology = rangers_tech2
+			}
+			random_army_leader = {
+				add_trait = {
+					trait = ranger
+				}
+			}
+			add_ideas = PRR_ranger_special_forces
+		} 
+	}
+
+	focus = {
+		id = PRR_inner_mountain_special_forces_training
+		icon = GFX_focus_GRE_a_land_of_mountains
+		prerequisite = { focus = PRR_more_national_guard_funds }
+		mutually_exclusive = { focus = PRR_rain_forest_special_forces_training }
+		x = 5
+		y = 1
+		relative_position_id =  PRR_more_national_guard_funds
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			IF = {
+				limit = {
+					NOT = {
+						has_tech = mountain_gun
+					}
+				}
+				#custom_effect_tooltip = mountain_guns_tt
+				#hidden_effect = { 
+					set_technology = { 
+						mountain_gun = 1 
+						#popup = no
+					} 
+				#}
+			}
+			add_tech_bonus = {
+				name = special_forces_bonus
+				bonus = 1.0
+				uses = 1
+				technology = tech_mountaineers
+				technology = tech_mountaineers2
+			}
+			random_army_leader = {
+				add_trait = {
+					trait = trait_mountaineer
+				}
+			}
+			random_army_leader = {
+				add_trait = {
+					trait = hill_fighter
+				}
+			}
+			add_ideas = PRR_mountain_special_forces
+		} 
+	}
+
+	focus = {
+		id = PRR_a_proper_special_forces
+		icon = GFX_goal_generic_special_forces
+		prerequisite = { focus = PRR_rain_forest_special_forces_training focus = PRR_inner_mountain_special_forces_training }
+		#mutually_exclusive = { focus = PRR_inner_mountain_special_forces_training }
+		x = 1
+		y = 1
+		relative_position_id =  PRR_rain_forest_special_forces_training
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = special_forces_bonus
+				bonus = 1.0
+				uses = 1
+				technology = rangers_tech
+				technology = rangers_tech2
+				technology = tech_mountaineers
+				technology = tech_mountaineers2
+			}
+			if = {
+				limit = { has_dlc = "Arms Against Tyranny" }
+				add_doctrine_cost_reduction = {
+					cost_reduction = 0.5
+					uses = 2
+					category = special_forces_doctrine
+				}
+			}
+			add_ideas = special_forces
+		} 
+	}
+
+	focus = {
+		id = PRR_navy_excercises
+		icon = GFX_focus_BRA_navy
+		#prerequisite = { focus = PUE_the_insular_government_of_puerto_rico }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = 10
+		y = 0
+		relative_position_id =  PRR_army_training
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		completion_reward = {
+			navy_experience = 10
+
+			add_doctrine_cost_reduction = {
+				name = naval_doc_bonus
+				cost_reduction = 0.50
+				uses = 1
+				category = naval_doctrine
+			}
+
+
+			hidden_effect = {
+				IF = {
+					limit = {
+						has_country_flag = PRR_navy_is_upset_flag
+					}
+				}
+				clr_country_flag = PRR_navy_is_upset_flag
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_upgrade_san_juan_shipyards
+		icon = GFX_focus_POL_develop_polish_shipbuilding
+		prerequisite = { focus = PRR_navy_excercises }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = -2
+		y = 1
+		relative_position_id =  PRR_navy_excercises
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			any_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+
+		completion_reward = {
+			navy_experience = 5
+			add_offsite_building = {
+               	type = dockyard
+               	level = 2
+            }
+			random_owned_state = {
+				add_extra_state_shared_building_slots = 1
+			}
+
+			hidden_effect = {
+				IF = {
+					limit = {
+						has_country_flag = PRR_navy_is_upset_flag
+					}
+				}
+				clr_country_flag = PRR_navy_is_upset_flag
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_upgrade_el_morro_forts
+		icon = GFX_goal_fortify_the_westwall
+		prerequisite = { focus = PRR_upgrade_san_juan_shipyards }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = 0
+		y = 1
+		relative_position_id = PRR_upgrade_san_juan_shipyards
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			any_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+
+		completion_reward = {
+			add_war_support = 0.05
+			399 = {
+				set_building_level = {
+					type = bunker
+					level = 4
+					instant_build = yes
+					province = {
+						id = 392
+					}
+				}
+				set_building_level = {
+					type = coastal_bunker
+					level = 6
+					instant_build = yes
+					province = {
+						id = 392
+					}
+				}
+            }
+
+			IF = {
+				limit = {
+					NOT = {
+						has_tech = basic_fortification_tech
+					}
+				}
+				
+				set_technology = {
+					basic_fortification_tech = 1
+				}
+			}
+
+			hidden_effect = {
+				IF = {
+					limit = {
+						has_country_flag = PRR_navy_is_upset_flag
+					}
+				}
+				clr_country_flag = PRR_navy_is_upset_flag
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_roosevelt_roads_naval_base
+		icon = GFX_focus_JAP_assure_superior_naval_quality
+		prerequisite = { focus = PRR_navy_excercises }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_navy_excercises
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			any_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+
+		completion_reward = {
+			navy_experience = 10
+
+			random_navy_leader = {
+				add_skill_level = 1
+			}
+
+			399 = {
+				set_building_level = {
+					type = naval_base
+					level = 8
+					instant_build = yes
+					province = {
+						id = 392
+					}
+				}
+			}
+
+			add_offsite_building = {
+               	type = dockyard
+               	level = 2
+            }
+
+			add_doctrine_cost_reduction = {
+				name = naval_doc_bonus
+				cost_reduction = 0.50
+				uses = 1
+				category = naval_doctrine
+			}
+
+			hidden_effect = {
+				IF = {
+					limit = {
+						has_country_flag = PRR_navy_is_upset_flag
+					}
+				}
+				clr_country_flag = PRR_navy_is_upset_flag
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_upgrade_ponce_shipyards
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = PRR_navy_excercises }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = 2
+		y = 1
+		relative_position_id =  PRR_navy_excercises
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			any_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+
+		completion_reward = {
+			navy_experience = 5
+			add_offsite_building = {
+               	type = dockyard
+               	level = 2
+            }
+			random_owned_state = {
+				add_extra_state_shared_building_slots = 1
+			}
+
+			hidden_effect = {
+				IF = {
+					limit = {
+						has_country_flag = PRR_navy_is_upset_flag
+					}
+				}
+				clr_country_flag = PRR_navy_is_upset_flag
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_ponce_experimental_naval_facility
+		icon = GFX_focus_generic_navy_research_bonus
+		prerequisite = { focus = PRR_upgrade_ponce_shipyards }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_upgrade_ponce_shipyards
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			any_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+
+		completion_reward = {
+
+			add_breakthrough_progress = {
+				specialization = specialization_naval
+				value = 0.50
+			}
+
+			random_core_state = {
+				add_building_construction = {
+					type = naval_facility
+					level = 1
+				}
+			}
+
+			hidden_effect = {
+				IF = {
+					limit = {
+						has_country_flag = PRR_navy_is_upset_flag
+					}
+				}
+				clr_country_flag = PRR_navy_is_upset_flag
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_seperate_coast_guard_from_navy
+		icon = GFX_focus_ICE_modernizing_the_coast_guard
+		prerequisite = { focus = PRR_roosevelt_roads_naval_base }
+		prerequisite = { focus = PRR_upgrade_san_juan_shipyards focus = PRR_upgrade_ponce_shipyards }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_roosevelt_roads_naval_base
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 200
+		}
+
+		available = {
+			NOT = {
+				has_country_flag = PRR_navy_is_upset_flag
+			}
+		}
+
+		completion_reward = {
+			add_ideas = PRR_coast_guard
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_coastal_defense_ships
+		icon = GFX_focus_SWE_coastal_support
+		mutually_exclusive = { focus = PRR_caribbean_naval_dominance }
+		prerequisite = { focus = PRR_seperate_coast_guard_from_navy }
+		prerequisite = { focus = PRR_upgrade_el_morro_forts }
+		x = -3
+		y = 1
+		relative_position_id = PRR_seperate_coast_guard_from_navy
+
+		cost = 7.2
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		available = {
+
+		}
+
+		completion_reward = {
+			add_ideas = ROM_coastal_defense_ships
+			if = { 
+				limit = { has_dlc = "Man the Guns" }
+				set_technology = { coastal_defense_ships = 1 } 
+			}
+		}
+	}
+
+	focus = {
+		id = PRR_invest_in_cruisers
+		icon = GFX_goal_generic_navy_cruiser
+		prerequisite = { focus = PRR_coastal_defense_ships }
+		x = -1
+		y = 1
+		relative_position_id = PRR_coastal_defense_ships
+
+		cost = 7.2
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		available = {
+
+		}
+
+		completion_reward = {
+			navy_experience = 20
+			add_tech_bonus = {
+				bonus = 1
+				uses = 1
+				ahead_reduction = 1
+				category = cl_tech
+				category = ca_tech
+			}
+		}
+	}
+
+	focus = {
+		id = PRR_expand_coastal_defense
+		icon = GFX_focus_generic_coastal_fort
+		prerequisite = { focus = PRR_invest_in_cruisers }
+		x = 0
+		y = 1
+		relative_position_id = PRR_invest_in_cruisers
+
+		cost = 7.2
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		available = {
+
+		}
+
+		completion_reward = {
+			swap_ideas = {
+				add_idea = ROM_coastal_defense_ships_2
+				remove_idea = ROM_coastal_defense_ships
+			}
+		}
+	}
+
+	focus = {
+		id = PRR_invest_in_submarines
+		icon = GFX_goal_generic_navy_submarine
+		prerequisite = { focus = PRR_coastal_defense_ships }
+		x = 1
+		y = 1
+		relative_position_id = PRR_coastal_defense_ships
+
+		cost = 5
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		available = {
+
+		}
+
+		completion_reward = {
+			navy_experience = 20
+			add_tech_bonus = {
+				name = BRA_german_sub_initiative
+				bonus = 1
+				uses = 1
+				ahead_reduction = 1
+				category = ss_tech
+			}
+		}
+	}
+
+	focus = {
+		id = PRR_submarine_warfare
+		icon = GFX_focus_generic_midget_submarines
+		prerequisite = { focus = PRR_invest_in_submarines }
+		x = 0
+		y = 1
+		relative_position_id = PRR_invest_in_submarines
+
+		cost = 7.2
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		available = {
+
+		}
+
+		completion_reward = {
+			add_ideas = STX_hidden_terror
+			add_mastery_bonus = {
+				name = BRA_german_sub_initiative
+				bonus = 0.1
+				days = 180
+				track = submarines
+			}
+		}
+	}
+
+	focus = {
+		id = PRR_upgrade_marine_corps
+		icon = GFX_focus_PHI_marine_corps
+		prerequisite = { focus = PRR_coastal_defense_ships focus = PRR_caribbean_naval_dominance }
+		x = 0
+		y = 2
+		relative_position_id = PRR_seperate_coast_guard_from_navy
+
+		cost = 7.2
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		available = {
+
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = special_forces_bonus
+				bonus = 1.0
+				uses = 1
+				technology = marines
+				technology = marines2
+			}
+			random_army_leader = {
+				add_trait = {
+					trait = naval_invader
+				}
+			}
+		}
+	}
+
+    focus = {
+        id = PRR_valles_marine_advancements
+        icon = GFX_focus_SMD_vallee_naval_investment
+        available = {
+			OR = {
+				has_country_flag = PRR_pedro_del_valle_is_in_PR_flag
+				has_country_leader = {
+					character = SMD_pedro_del_valle
+					ruling_only = yes
+				}
+				AND = {
+					SMD = {
+						has_completed_focus = SMD_Valle_argues_for_naval_investment
+						OR = {
+							is_subject_of = PRR
+							is_in_faction_with = PRR
+						}
+					}
+				}
+			}
+        }
+        x = 0
+        y = 1
+        cost = 5
+        ai_will_do = {
+            factor = 200
+        }
+        prerequisite = { focus = PRR_upgrade_marine_corps}
+        relative_position_id = PRR_upgrade_marine_corps
+        available_if_capitulated = yes
+        search_filters = { FOCUS_FILTER_POLITICAL }
+        completion_reward = {
+            navy_experience = 50
+
+            add_ideas = SMD_Valle_ambition
+        }
+    }
+
+	focus = {
+		id = PRR_caribbean_naval_dominance
+		icon = GFX_focus_CHL_liberate_the_caribbean
+		x = 3
+		y = 1
+		prerequisite = { focus = PRR_seperate_coast_guard_from_navy }
+		relative_position_id = PRR_seperate_coast_guard_from_navy
+		mutually_exclusive = { focus = PRR_coastal_defense_ships }
+		cost = 7.2
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_ideas = STX_large_and_powerful
+		}
+	}
+
+	focus = {
+		id = PRR_invest_in_destroyers
+		icon = GFX_focus_generic_destroyer
+		x = -1
+		y = 1
+		prerequisite = { focus = PRR_caribbean_naval_dominance }
+		relative_position_id = PRR_caribbean_naval_dominance
+		#mutually_exclusive = { focus = PRR_coastal_defense_ships }
+		cost = 7.2
+
+		ai_will_do = {
+			factor = 200		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			navy_experience = 20
+			add_tech_bonus = {
+				bonus = 1
+				uses = 1
+				ahead_reduction = 1
+				category = dd_tech
+			}
+		}
+	}
+
+	focus = {
+		id = PRR_destroyer_warfare
+		icon = GFX_goal_generic_navy_anti_submarine
+		x = 0
+		y = 1
+		prerequisite = { focus = PRR_invest_in_destroyers }
+		relative_position_id = PRR_invest_in_destroyers
+		#mutually_exclusive = { focus = PRR_coastal_defense_ships }
+		cost = 7.2
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			add_ideas = SFL_destroyers_semmes_idea
+		}
+	}
+
+	focus = {
+		id = PRR_invest_in_battleships
+		icon = GFX_goal_generic_navy_battleship
+		x = 1
+		y = 1
+		prerequisite = { focus = PRR_caribbean_naval_dominance }
+		relative_position_id = PRR_caribbean_naval_dominance
+		#mutually_exclusive = { focus = PRR_coastal_defense_ships }
+		cost = 7.2
+
+		ai_will_do = {
+			factor = 200		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			navy_experience = 20
+			add_tech_bonus = {
+				bonus = 1
+				uses = 1
+				ahead_reduction = 1
+				category = bb_tech
+			}
+		}
+	}
+
+	focus = {
+		id = PRR_invest_in_carriers
+		icon = GFX_goal_generic_navy_carrier
+		x = 0
+		y = 1
+		prerequisite = { focus = PRR_invest_in_battleships }
+		relative_position_id = PRR_invest_in_battleships
+		#mutually_exclusive = { focus = PRR_coastal_defense_ships }
+		cost = 7.2
+
+		ai_will_do = {
+			factor = 200		}
+
+		available = {
+
+		}
+
+		bypass = {
+
+		}
+
+		completion_reward = {
+			navy_experience = 20
+			add_tech_bonus = {
+				bonus = 1
+				uses = 1
+				ahead_reduction = 1
+				category = cv_tech
+			}
+		}
+	}
+
+	focus = {
+		id = PRR_establish_air_force
+		icon = GFX_goal_generic_build_airforce
+		#prerequisite = { focus = PUE_the_insular_government_of_puerto_rico }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = 10
+		y = 0
+		relative_position_id =  PRR_navy_excercises
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			NOT = {
+				has_country_flag = PRR_navy_is_upset_flag
+			}
+		}
+
+		completion_reward = {
+			air_experience = 15
+
+			add_doctrine_cost_reduction = {
+				name = air_doc_bonus
+				cost_reduction = 0.25
+				uses = 1
+				category = air_doctrine
+			}
+
+			IF = {
+				Limit = {
+					has_country_leader = {
+						character = PRR_Luis_Raul_Esteves
+						ruling_only = yes
+					}
+				}
+				complete_national_focus = PRR_establish_air_national_guard
+			}
+			Else = {
+				country_event = {
+					id = PRR_airforce.1
+					hours = 0
+				}
+			}
+
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_fighter_priority
+		icon = GFX_goal_generic_air_fighter
+		prerequisite = { focus = PRR_establish_air_force }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = -4
+		y = 1
+		relative_position_id =  PRR_establish_air_force
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+		}
+
+		completion_reward = {
+			hidden_effect = {
+				if = {
+					limit = {
+						is_ai = yes
+					}
+					add_manpower = 1200
+				}
+			}
+			if = {
+				limit = {
+					has_dlc = "By Blood Alone"
+				}
+				add_tech_bonus = {
+					name = fighter_bonus
+					bonus = 1.0
+					uses = 2 
+					technology = basic_small_airframe
+					technology = advanced_small_airframe
+					technology = improved_small_airframe
+				}
+			}
+			else = {
+				add_tech_bonus = {
+					name = fighter_bonus 
+					bonus = 1.0
+					uses = 1
+					technology = fighter1
+					technology = fighter2
+					technology = fighter3
+				}
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_invest_puerto_rican_aviation
+		icon = GFX_focus_HUN_establish_the_mavag_aircraft_factory
+		prerequisite = { focus = PRR_fighter_priority }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = 0
+		y = 2
+		relative_position_id =  PRR_fighter_priority
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+		}
+
+		completion_reward = {
+			add_offsite_building = {
+				type = arms_factory
+				level = 2
+			}
+			IF = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				custom_effect_tooltip = available_mio_tt
+				show_mio_tooltip = PRR_puerto_rican_aviation_organization
+				mio:PRR_puerto_rican_aviation_organization = {
+					add_mio_size = 2
+				}
+			}
+			else = {
+				custom_effect_tooltip = available_aircraft_manufacturer
+				show_ideas_tooltip = PRR_puerto_rican_aviation_idea
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_paratrooper_force
+		icon = GFX_focus_generic_paratrooper
+		prerequisite = { focus = PRR_establish_air_force }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = -2
+		y = 1
+		relative_position_id =  PRR_establish_air_force
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				name = special_forces_bonus
+				bonus = 1.0
+				uses = 2
+				technology = paratroopers
+				technology = paratroopers2
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_close_air_support
+		icon = GFX_focus_usa_escort_fighters
+		prerequisite = { focus = PRR_fighter_priority }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = -1
+		y = 1
+		relative_position_id =  PRR_fighter_priority
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				bonus = 1
+				uses = 1
+				ahead_reduction = 1
+				category = cas_bomber
+			}
+			add_tech_bonus = {
+				name = CAS_bonus
+				bonus = 1
+				ahead_reduction = 2
+				uses = 1
+				category = cat_air_bombs
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_heavy_fighter
+		icon = GFX_goal_generic_air_fighter2
+		prerequisite = { focus = PRR_fighter_priority }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = 1
+		y = 1
+		relative_position_id =  PRR_fighter_priority
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+		}
+
+		completion_reward = {
+			if = {
+				limit = { 
+					has_dlc = "By Blood Alone"
+				}
+				add_tech_bonus = {
+					name = fighter_bonus
+					bonus = 1.0
+					uses = 2 
+					technology = basic_large_airframe
+					technology = improved_large_airframe
+					technology = advanced_large_airframe
+				}
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_establish_air_national_guard
+		icon = GFX_focus_JAP_unify_the_air_forces
+		prerequisite = { focus = PRR_establish_air_force }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_establish_air_force
+		cost = 0
+	
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			always = false
+			has_country_leader = {
+				character = PRR_Luis_Raul_Esteves
+				ruling_only = yes
+			}
+		}
+
+		completion_reward = {
+			add_offsite_building = {
+				type = arms_factory
+				level = 1
+			}
+			add_ideas = PRR_national_air_guard
+
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_civillian_pilot_training_program
+		icon = GFX_focus_generic_air_partners
+		prerequisite = { focus = PRR_establish_air_national_guard }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = -1
+		y = 1
+		relative_position_id =  PRR_establish_air_national_guard
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			
+		}
+
+		completion_reward = {
+			air_experience = 15
+
+			swap_ideas = {
+				remove_idea = PRR_national_air_guard
+				add_idea = PRR_national_air_guard_2
+			}
+
+			custom_effect_tooltip = PRR_increases_air_recrutment_tt
+
+
+			hidden_effect = {
+				country_event = {
+					id = PRR_airforce.2
+					days = 90
+					random_days = 50
+				}
+				country_event = {
+					id = PRR_airforce.5
+					days = 180
+					random_days = 50
+				}
+			}
+
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_air_pilot_schools
+		icon = GFX_focus_air_research
+		prerequisite = { focus = PRR_civillian_pilot_training_program }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_civillian_pilot_training_program
+		cost = 7.2
+	
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			
+		}
+
+		completion_reward = {
+			air_experience = 10
+
+			add_ideas = WDC_aeronaugtic_school
+
+			custom_effect_tooltip = PRR_increases_air_recrutment_tt
+
+
+			hidden_effect = {
+				country_event = {
+					id = PRR_airforce.3
+					days = 60
+					random_days = 50
+				}
+				country_event = {
+					id = PRR_airforce.6
+					days = 120
+					random_days = 50
+				}
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_ramey_air_Force_base
+		icon = GFX_focus_generic_air_bases
+		prerequisite = { focus = PRR_establish_air_national_guard }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = 1
+		y = 1
+		relative_position_id =  PRR_establish_air_national_guard
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			has_country_flag =  PRR_Ramsey_Air_Base_built_flag
+		}
+
+		completion_reward = {
+			air_experience = 5
+
+			random_owned_state = {
+				add_building_construction = {
+					type = air_base
+					level = 2
+					instant_build = yes
+				}
+			}	
+			random_owned_state = {
+				add_building_construction = {
+					type = anti_air_building
+					level = 2
+					instant_build = yes
+				}
+			}			
+			add_doctrine_cost_reduction = {
+				name = air_doc_bonus
+				cost_reduction = 0.5
+				uses = 1
+				category = air_doctrine
+			}	
+
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_reverse_engineer_american_radar
+		icon = GFX_focus_generic_air_research_boost
+		prerequisite = { focus = PRR_ramey_air_Force_base }
+		#prerequisite = { focus = PRR_civillian_pilot_training_program }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = 0
+		y = 1
+		relative_position_id = PRR_ramey_air_Force_base
+		cost = 10
+	
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			has_tech = electronic_mechanical_engineering
+			has_country_flag = PRR_radio_systems_upgraded
+		}
+
+		completion_reward = {
+
+			IF = {
+				limit = {
+					NOT = {
+						has_tech = radar_tech
+					}
+				}
+				
+				complete_special_project = {
+					project = sp:sp_air_radar
+				}
+			}
+			
+			add_tech_bonus = {
+				name = USA_naval_radar
+				uses = 1 # was 2
+				bonus = 1.0
+				category = radar_tech
+			}
+
+			add_breakthrough_progress = {
+				specialization = specialization_air
+				value = 0.2
+			}
+
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_install_radar_stations
+		icon = GFX_goal_generic_radar
+		prerequisite = { focus = PRR_reverse_engineer_american_radar }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = 0
+		y = 1
+		relative_position_id = PRR_reverse_engineer_american_radar
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			
+		}
+
+		completion_reward = {
+
+			random_owned_state = {
+				add_building_construction = {
+					type = radar_station
+					level = 2
+					instant_build = yes
+				}
+			}		
+			
+			add_tech_bonus = {
+				name = USA_naval_radar
+				uses = 1 # was 2
+				bonus = 1.0
+				category = radar_tech
+			}
+
+			add_breakthrough_progress = {
+				specialization = specialization_air
+				value = 0.2
+			}
+
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_bomber_priority
+		icon = GFX_goal_generic_air_bomber
+		prerequisite = { focus = PRR_establish_air_force }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = 3
+		y = 1
+		relative_position_id =  PRR_establish_air_force
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+		}
+
+		completion_reward = {
+			if = {
+				limit = { 
+					has_dlc = "By Blood Alone"
+				}
+				add_tech_bonus = {
+					name = bomber_bonus
+					bonus = 1.0
+					uses = 2
+					technology = basic_medium_airframe
+					technology = improved_medium_airframe
+					technology = advanced_medium_airframe
+				}
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_naval_bomber
+		icon = GFX_goal_generic_air_naval_bomber
+		prerequisite = { focus = PRR_bomber_priority }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_bomber_priority
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				bonus = 1
+				uses = 1
+				ahead_reduction = 1
+				category = naval_bomber
+			}
+
+			hidden_effect = {
+				IF = {
+					limit = {
+						has_country_flag = PRR_navy_is_upset_flag
+					}
+				}
+				clr_country_flag = PRR_navy_is_upset_flag
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_air_torpedoes
+		icon = GFX_focus_generic_torpedo_production
+		prerequisite = { focus = PRR_naval_bomber }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = 0
+		y = 1
+		relative_position_id =  PRR_naval_bomber
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+		}
+
+		completion_reward = {
+			if = {
+				limit = { 
+					has_dlc = "By Blood Alone"
+				}
+				add_tech_bonus = {
+					name = cv_tech_bonus
+					bonus = 1.0
+					ahead_reduction = 2
+					uses = 1 
+					technology = air_torpedoe_1
+					technology = air_torpedoe_2
+					technology = air_torpedoe_3
+				}
+			}
+			else = {
+				add_tech_bonus = {
+					name = cv_tech_bonus
+					bonus = 1.0
+					ahead_reduction = 2
+					uses = 1
+					technology = cv_fighter1
+					technology = cv_fighter2
+					technology = cv_fighter3
+				}
+			}
+		} 
+		
+	}
+
+	focus = {
+		id = PRR_strategic_bombers
+		icon = GFX_focus_SWE_marauder_bombers
+		prerequisite = { focus = PRR_bomber_priority }
+		#mutually_exclusive = { focus = PRR_oust_blanton_winship }
+		x = 2
+		y = 1
+		relative_position_id =  PRR_bomber_priority
+		cost = 5
+	
+		search_filters = { FOCUS_FILTER_RESEARCH }
+	
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+		}
+
+		completion_reward = {
+			add_tech_bonus = {
+				bonus = 1
+				uses = 1
+				ahead_reduction = 1
+				category = cat_strategic_bomber
+			}
+		} 
+		
+	}
+
+}
