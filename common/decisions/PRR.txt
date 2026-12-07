@@ -3034,3 +3034,77 @@ political_actions = {
 
 
 }
+
+PRR_intervene_american_affair_category = {
+	PRR_intervene_american_states = {
+		targets = {
+			SSW SMA SCT SRI SVT SNH SME SNY SPA SNJ SDE SMD SWV SVA SNC SSC SGA SFL SOH SMI SWI SIL SIN SKY STN SAL SMS SLA STX SAR SOK SMO SKS SIA SNE SMN SSD SND SNM SAZ SUT SCO SWY SMT SID SWA SOR SCA SHI SAK WDC LMO NAV NYC SHE DOU TDW FNS SDL STL POC ORL SAC JEF UTE DET SUP LIN
+		}
+		target_trigger = {
+			FROM = {
+				NOT = {
+					has_war_with = ROOT
+				}
+				is_in_faction = no
+				is_subject = no
+				has_civil_war = no
+			}
+		}
+		available = {	#these need to be updated more often than daily
+			FROM = {
+				is_subject = no
+				NOT = {
+					has_war_with = ROOT
+				}
+			}
+			NOT = {
+				has_country_flag = PRR_intervention_in_progress
+			}
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		fire_only_once = yes
+		cost = 15
+		complete_effect = {
+
+			every_state = {
+				limit = { 
+					is_core_of = FROM 
+				}
+				add_claim_by = ROOT
+			}
+
+			hidden_effect = {
+				set_country_flag = PRR_intervention_in_progress
+			}
+		}
+
+		modifier = {
+			political_power_factor = -0.05
+		}
+
+		on_map_mode = map_and_decisions_view 
+
+		days_remove = 14
+
+		remove_effect = {
+			every_state = {
+				limit = {
+					is_core_of = FROM
+					is_claimed_by = ROOT
+				}
+				ROOT = {
+					create_wargoal = {
+						target = FROM
+						type = take_claimed_state
+					}
+				}
+			}
+
+			hidden_effect = {
+				clr_country_flag = PRR_intervention_in_progress
+			}
+		}
+	}
+}
