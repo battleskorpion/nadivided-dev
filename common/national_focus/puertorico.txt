@@ -5752,7 +5752,7 @@ focus = {
 		icon = GFX_focus_PON_attack_united_states
 		prerequisite = { focus = PRR_betances_legacy }
 		mutually_exclusive = { focus = PRR_promote_pan_hispanic_rhetoric }
-		x = -1
+		x = -2
 		y = 1
 		relative_position_id =  PRR_betances_legacy
 		cost = 7.2
@@ -5767,6 +5767,7 @@ focus = {
 
 		available = {
 			has_country_flag = NAD_formed_antilles_country_flag
+			has_country_flag = PRR_decided_to_form_america_flag
 		}
 
 		completion_reward = {
@@ -5780,7 +5781,7 @@ focus = {
 		prerequisite = { focus = PRR_claim_american_heritage }
 		#mutually_exclusive = { focus = PRR_ally_with_fdr }
 		x = 0
-		y = 2
+		y = 1
 		relative_position_id =  PRR_claim_american_heritage
 		cost = 14.4
 	
@@ -5802,6 +5803,7 @@ focus = {
 			set_cosmetic_tag = LBJ_America
 			hidden_effect = {
 				core_the_united_states = yes
+				add_state_core = 658
 			}
 		} 	
 	}
@@ -5921,7 +5923,7 @@ focus = {
 					NOT = {
 						original_tag = PRR
 					}
-					owns_state = 309
+					owns_state = 488
 				}
 				ROOT = {
 					create_wargoal = {
@@ -5956,6 +5958,7 @@ focus = {
 		}
 
 		completion_reward = {
+			unlock_decision_tooltip = PRR_integrate_polks_ambitions_in_mexico
 		} 	
 	}
 
@@ -5963,8 +5966,8 @@ focus = {
 		id = PRR_promote_pan_hispanic_rhetoric
 		icon = GFX_focus_CHL_promote_pan_hispanic_rhetoric
 		prerequisite = { focus = PRR_betances_legacy }
-		mutually_exclusive = { focus = PRR_american_reunification }
-		x = 1
+		mutually_exclusive = { focus = PRR_claim_american_heritage }
+		x = 2
 		y = 1
 		relative_position_id = PRR_betances_legacy
 		cost = 7.2
@@ -5979,11 +5982,358 @@ focus = {
 
 		available = {
 			has_country_flag = NAD_formed_antilles_country_flag
+			has_country_flag = PRR_decided_to_form_hispanidad_flag
 		}
 
 		completion_reward = {
-			add_ideas = CHL_pan_hispanic_rhetoric
+			add_ideas = PRR_pan_hispanic_rhetoric
 		} 	
+	}
+
+	focus = {
+		id = PRR_cultivate_fanaticism
+
+		icon = GFX_goal_generic_attack_allies
+
+		relative_position_id = PRR_promote_pan_hispanic_rhetoric
+		x = -1
+		y = 1
+		cost = 5
+
+		prerequisite = {
+			focus = PRR_promote_pan_hispanic_rhetoric
+		}
+
+		mutually_exclusive = {
+		} 
+		
+		ai_will_do = {
+			base = 2
+		}
+
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_POLITICAL }
+
+		available = {
+			has_idea = PRR_pan_hispanic_rhetoric	
+		}
+		
+		completion_reward = {
+
+			every_army_leader = {
+				add_attack = 1
+			}
+
+			custom_effect_tooltip = CHL_skip_one_line_tt
+
+			IF = {
+				limit = {
+					has_idea = PRR_pan_hispanic_rhetoric
+				}
+				swap_ideas = {
+					remove_idea = PRR_pan_hispanic_rhetoric
+					add_idea = PRR_pan_hispanic_rhetoric_2
+				}	
+			}
+			Else_if = {
+				limit = {
+					has_idea = PRR_pan_hispanic_rhetoric_2
+				}
+				swap_ideas = {
+					remove_idea = PRR_pan_hispanic_rhetoric_2
+					add_idea = PRR_pan_hispanic_rhetoric_3
+				}	
+			}
+
+		}
+	} 
+
+	focus = {
+		id = PRR_the_might_to_defend_our_homes
+
+		icon = GFX_focus_ETH_freedom_at_gunpoint
+
+		relative_position_id = PRR_promote_pan_hispanic_rhetoric
+		x = 1
+		y = 1
+		cost = 5
+
+		prerequisite = {
+			focus = PRR_promote_pan_hispanic_rhetoric
+		}
+
+		mutually_exclusive = {
+		} 
+		
+		ai_will_do = {
+			base = 2
+		}
+
+		available = {
+			has_idea = PRR_pan_hispanic_rhetoric
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		
+		completion_reward = { 
+
+			IF = {
+				limit = {
+					has_idea = PRR_pan_hispanic_rhetoric
+				}
+				swap_ideas = {
+					remove_idea = PRR_pan_hispanic_rhetoric
+					add_idea = PRR_pan_hispanic_rhetoric_2
+				}	
+			}
+			Else_if = {
+				limit = {
+					has_idea = PRR_pan_hispanic_rhetoric_2
+				}
+				swap_ideas = {
+					remove_idea = PRR_pan_hispanic_rhetoric_2
+					add_idea = PRR_pan_hispanic_rhetoric_3
+				}	
+			}
+
+		}
+	}
+
+	focus = {
+		id = PRR_the_path_to_conquest
+
+		icon = GFX_goal_generic_major_war
+
+		relative_position_id = PRR_promote_pan_hispanic_rhetoric
+		x = 0
+		y = 2
+		cost = 7.2
+
+		prerequisite = {
+			focus = PRR_cultivate_fanaticism
+		}
+		prerequisite = {
+			focus = PRR_the_might_to_defend_our_homes
+		}
+		
+		ai_will_do = {
+			base = 1.5
+		}
+
+		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_POLITICAL }
+
+		available = {
+			has_war_support > 0.79
+			has_idea = CHL_pan_hispanic_rhetoric_3
+		}
+		
+		completion_reward = {
+
+			IF = {
+				limit = {
+					is_faction_leader = no
+				}
+				create_faction_from_template = {
+					template = faction_template_hipanic_alliance_faction
+					name = CHL_hispanic_supremacy_pact_faction
+				}
+			}
+			set_rule = { 
+				can_join_opposite_factions = yes
+				can_join_factions = yes
+				can_join_factions_not_allowed_diplomacy = yes
+				can_create_factions = yes
+			}
+
+			unlock_decision_category_tooltip = PRR_pan_hispanic_ambition_category
+
+		}
+	}
+
+	focus = {
+		id = PRR_unite_hispanic_america
+
+		icon = GFX_focus_CHL_unite_hispanic_america
+
+		relative_position_id = PRR_the_path_to_conquest
+		x = 0
+		y = 1
+		cost = 14.4
+
+		prerequisite = {
+			focus = PRR_the_path_to_conquest
+		}
+		
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+
+		available = {
+			is_faction_leader = yes
+			has_army_manpower = { size > 749999 }
+		}
+
+		ai_will_do = {
+			base = 8
+		}
+		
+		completion_reward = {
+
+			custom_effect_tooltip = PRR_core_all_of_hispanidad_tt
+
+			custom_effect_tooltip = CHL_skip_one_line_tt
+
+			hidden_effect = {
+				core_all_of_mexico = yes
+				core_the_cartels = yes 
+				core_cuba = yes 
+				core_haiti = yes 
+				core_dominica = yes 
+				#VENEZUELA
+				add_state_core = 806 
+				add_state_core = 816 
+				add_state_core = 817 
+				add_state_core = 815  
+				add_state_core = 813  
+				add_state_core = 818  
+				add_state_core = 814  
+				add_state_core = 819  
+				add_state_core = 820  
+				add_state_core = 812  
+				#COLOMBIA
+				add_state_core = 824 
+				add_state_core = 448 
+				add_state_core = 444
+				add_state_core = 822  
+				add_state_core = 823 
+				add_state_core = 674
+				add_state_core = 680
+				add_state_core = 462
+				add_state_core = 679
+				add_state_core = 821
+			    #JAMAICA
+			    add_state_core = 479 
+			    #CAYMAN ISLANDS
+			    add_state_core = 226
+			    #TURKS AND CAICOS
+			    add_state_core = 631
+			    #BAHAMAS
+			    add_state_core = 525
+			    add_state_core = 526
+			    add_state_core = 486
+			    #PUERTO RICO
+			    add_state_core = 399
+			    #ANTILLES
+			    add_state_core = 483
+			    add_state_core = 630
+			    add_state_core = 482
+			    add_state_core = 623
+			    add_state_core = 624
+			    add_state_core = 625
+			    add_state_core = 626
+			    add_state_core = 627
+			    add_state_core = 628
+			    #TRINIDAD
+			    add_state_core = 485
+				#BELIZE
+				add_state_core = 466
+				add_state_core = 794
+				#GUATEMALA
+				add_state_core = 227
+				add_state_core = 470
+				add_state_core = 791
+				add_state_core = 792
+				add_state_core = 793
+				#HONDURAS
+				add_state_core = 195
+				add_state_core = 472
+				add_state_core = 795
+				add_state_core = 796
+				add_state_core = 797
+				#EL SALVADOR
+				add_state_core = 471
+				add_state_core = 798
+				#NICARAGUA
+				add_state_core = 493
+				add_state_core = 473
+				add_state_core = 778
+				add_state_core = 779
+				add_state_core = 780
+				add_state_core = 781
+				add_state_core = 782
+				#COSTA RICA
+				add_state_core = 799
+				add_state_core = 800
+				add_state_core = 474
+			    #PANAMA
+				add_state_core = 801
+				add_state_core = 802
+				add_state_core = 463
+				add_state_core = 309
+				add_state_core = 312
+			}
+
+			drop_cosmetic_tag = yes
+			set_cosmetic_tag = CHL_hispanic_union
+
+		}
+	}
+
+	focus = {
+		id = PRR_recover_lost_hispanic_territories
+
+		icon = GFX_focus_mex_redeem_aztlan
+
+		relative_position_id = PRR_unite_hispanic_america
+		x = -1
+		y = 1
+		cost = 7.2
+
+		prerequisite = {
+			focus = PRR_unite_hispanic_america
+		}
+		
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+
+		available = {
+			is_faction_leader = yes
+			has_army_manpower = { size > 999999 }
+		}
+
+		ai_will_do = {
+			base = 8
+		}
+		
+		completion_reward = {
+			unlock_decision_tooltip = PRR_integrate_new_spain
+		}
+	}
+
+	focus = {
+		id = PRR_embrace_pan_latinism
+
+		icon = GFX_focus_BRA_north_and_south_america
+
+		relative_position_id = PRR_unite_hispanic_america
+		x = 1
+		y = 1
+		cost = 7.2
+
+		prerequisite = {
+			focus = PRR_unite_hispanic_america
+		}
+		
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER }
+
+		available = {
+			is_faction_leader = yes
+			has_army_manpower = { size > 999999 }
+		}
+
+		ai_will_do = {
+			base = 8
+		}
+		
+		completion_reward = {
+			unlock_decision_tooltip = PRR_integrate_quebec
+		}
 	}
 
 }
