@@ -187,6 +187,7 @@ focus_tree = {
         search_filters = { FOCUS_FILTER_INDUSTRY }
 
         completion_reward = {
+            custom_effect_tooltip = FRA_industrial_expansion_effect_tt
             every_controlled_state = {
                 limit = {
                     has_state_flag = CUB_has_been_invested_in
@@ -754,8 +755,8 @@ focus_tree = {
     focus = {
         id = CUB_cuban_air_force
         icon = GFX_goal_generic_build_airforce
-        x = 27
-        y = 4
+        x = 32
+        y = 0
         cost = 10
         ai_will_do = {
             factor = 1
@@ -849,14 +850,12 @@ focus_tree = {
         id = CUB_barnet_the_interim_president
         icon = GFX_goal_support_democracy
         available = {
-            custom_trigger_tooltip = {
-                tooltip = CUB_barnet_is_still_the_president_tt
-                NOT = {
-                    has_country_flag = CUB_migel_leader
-                }
+            OR = {
+                has_government = democratic
+                has_country_flag = CUB_batista_steps_down_flag
             }
         }
-        x = 32
+        x = 36
         y = 0
         cost = 10
         ai_will_do = {
@@ -869,18 +868,26 @@ focus_tree = {
             custom_effect_tooltip = CUB_barnet_will_no_longer_be_in_office_by_may_tt
             add_stability = 0.05
             add_political_power = 100
+
+            hidden_effect = {
+                country_event = {
+                    id = cuba.2
+                    days = 90
+                }
+            }
         }
     }
     focus = {
         id = CUB_the_7_month_president
         icon = GFX_focus_generic_strike_at_democracy2
+        prerequisite = { focus = CUB_barnet_the_interim_president }
         available = {
             custom_trigger_tooltip = {
                 tooltip = CUB_Miguel_is_president_tt
                 has_country_flag = CUB_migel_leader
             }
         }
-        x = 32
+        x = 0
         y = 1
         cost = 10
         ai_will_do = {
@@ -888,23 +895,32 @@ focus_tree = {
         }
         available_if_capitulated = yes
         search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+        relative_position_id = CUB_barnet_the_interim_president
 
         completion_reward = {
             custom_effect_tooltip = CUB_miguel_not_pres_by_descember_tt
             add_stability = 0.05
             add_political_power = 100
+
+            hidden_effect = {
+                country_event = {
+                    id = cuba.3
+                    days = 210
+                }
+            }
         }
     }
     focus = {
         id = CUB_a_long_term_president
         icon = GFX_goal_generic_neutrality_focus
+        prerequisite = { focus = CUB_the_7_month_president }
         available = {
             custom_trigger_tooltip = {
                 tooltip = CUB_Federico_is_president_tt
                 has_country_flag = CUB_federico_leader
             }
         }
-        x = 32
+        x = 0
         y = 2
         cost = 10
         ai_will_do = {
@@ -912,6 +928,7 @@ focus_tree = {
         }
         available_if_capitulated = yes
         search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+        relative_position_id = CUB_the_7_month_president
 
         completion_reward = {
             add_stability = 0.05
@@ -1120,7 +1137,7 @@ focus_tree = {
                 }
             }
         }
-        x = 39
+        x = 42
         y = 0
         cost = 10
         ai_will_do = {
@@ -1199,7 +1216,7 @@ focus_tree = {
     }
     focus = {
         id = CUB_invade_haiti
-        icon = GFX_focus_generic_take_land
+        icon = GFX_focus_generic_haiti
         prerequisite = { focus = CUB_invade_the_bahamas focus = CUB_invade_jamaica}
         available = {
             has_army_manpower = {
@@ -1236,7 +1253,7 @@ focus_tree = {
     }
     focus = {
         id = CUB_invade_the_dominican_republic
-        icon = GFX_focus_generic_take_land
+        icon = GFX_focus_generic_dominican_republic
         prerequisite = { focus = CUB_invade_the_bahamas focus = CUB_invade_jamaica}
         available = {
             has_army_manpower = {
@@ -1268,7 +1285,7 @@ focus_tree = {
     }
     focus = {
         id = CUB_invade_puerto_rico
-        icon = GFX_focus_generic_take_land
+        icon = GFX_focus_SMD_claimpuertorico
         prerequisite = { focus = CUB_invade_the_bahamas focus = CUB_invade_jamaica}
         available = {
             has_army_manpower = {
@@ -1327,25 +1344,28 @@ focus_tree = {
                 type = annex_everything
                 target = UAF
             }
+            create_wargoal = {
+                type = annex_everything
+                target = VIR
+            }
+            create_wargoal = {
+                type = annex_everything
+                target = BAR
+            }
+            create_wargoal = {
+                type = annex_everything
+                target = CTR
+            }
             claim_antilles_federation = yes
         }
     }
     focus = {
         id = CUB_leader_of_the_carribbean
-        icon = GFX_focus_generic_support_the_left_right
+        icon = GFX_focus_generic_antilles
         prerequisite = { focus = CUB_invade_the_antilles_federation}
         available = {
-            any_owned_state = {
-                is_core_of = DOM
-            }
-            any_owned_state = {
-                is_core_of = HAI
-            }
-            any_owned_state = {
-                is_core_of = UAF
-            }
-            NOT = {
-                country_exists = UAF
+            has_army_manpower = {
+                size > 150000
             }
         }
         x = 0
@@ -1358,14 +1378,11 @@ focus_tree = {
         available_if_capitulated = no
         
         completion_reward = {
-            core_antilles_federation = yes
-            core_the_bahamas = yes
-            core_dominica = yes
-            core_haiti = yes
-            add_state_core = 399 #Puerto Rico
-            add_state_core = 479 #Jamaica
-            add_state_core = 631 #Turks and Cocos
-            add_state_core = 226 #Cayman Islands
+			unlock_decision_category_tooltip = form_antilles_category
+
+			hidden_effect = {
+				set_country_flag = unlock_access_antilles_formable_flag
+			}
         }
     }
 }
