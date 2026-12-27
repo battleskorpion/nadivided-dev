@@ -1,0 +1,142 @@
+focus_tree = {
+    id = LMO_focus
+    country = { factor = 0 modifier = { add = 10 tag = LMO } }
+    default = no
+    continuous_focus_position = { x = 50 y = 1000 }
+    focus = {
+        id = LMO_start
+        icon = GFX_goal_unknown
+        x = 10
+        y = 0
+        cost = 1
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            log = "[GetDateText]: [Root.GetName]: Focus LMO_start completed"
+            add_political_power = 50
+        }
+    }
+
+    focus = {
+        id = LMO_mil_start
+        icon = GFX_focus_generic_military_mission
+        x = 17
+        y = 0
+        cost = 5
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            log = "[GetDateText]: [Root.GetName]: Focus LMO_mil_start completed"
+            army_experience = 25
+        }
+    }
+
+    focus = {
+        id = LMO_beg_south
+        icon = GFX_goal_unknown
+        x = 19
+        y = 1
+        cost = 5
+        prerequisite = { focus = LMO_mil_start }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+			every_country = {
+				limit = {
+					OR = {
+						AND = { # will send to nations when fascist
+							has_government = fascism
+							OR = {
+								original_tag = STL
+								original_tag = SAR
+								original_tag = SMS
+								original_tag = SAL
+								original_tag = STN
+								original_tag = SFL
+								original_tag = SGA
+								original_tag = SSC
+								original_tag = STX
+								original_tag = SNC
+							}
+						}
+						AND = { # will send to nations when populist
+							has_government = longism
+							OR = {
+								original_tag = SSC
+							}
+						} # other edge cases go here
+						AND = {
+							original_tag = SGA # georgia has talmadge before fascist path
+							has_country_leader = { character = SGA_Eugene_Talmadge }
+						}
+						AND = {
+							original_tag = SVA # virginia doing anything but ending segregation
+							NOT = { has_government = democratic }
+						}
+						
+					}
+				}
+				country_event = { id = lmo.2 }
+			}
+        }
+    }
+
+    focus = {
+        id = LMO_steal_manpower
+        icon = GFX_goal_unknown
+        x = 15
+        y = 1
+        cost = 10
+        prerequisite = { focus = LMO_mil_start }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+        }
+    }
+
+    focus = {
+        id = LMO_emergency_factories
+        icon = GFX_focus_generic_military_industry
+        x = 17
+        y = 1
+        cost = 10
+        prerequisite = { focus = LMO_mil_start }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            add_offsite_building = {
+                type = arms_factory
+                level = 1
+            }
+        }
+    }
+
+    focus = {
+        id = LMO_sieze_isc
+        icon = GFX_goal_unknown
+        x = 8
+        y = 1
+        cost = 5
+        continue_if_invalid = no
+        prerequisite = { focus = LMO_start }
+        available = {
+            controls_state = 684
+        }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            684 = { add_building_construction = {
+                    type = industrial_complex
+                    level = 1
+                    instant_build = yes
+            } }
+        }
+    }
+
+}
