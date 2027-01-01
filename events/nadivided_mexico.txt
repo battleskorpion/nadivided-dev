@@ -1,5 +1,7 @@
 add_namespace = na_mex
 add_namespace = na_mex_ref
+add_namespace = na_mex_trotsky
+add_namespace = na_mex_news
 
 country_event = { #No.1 Haciendies protest
     id = na_mex.1
@@ -128,7 +130,24 @@ country_event = { #CIVIL WAR
             }
             complete_national_focus = MSH_involvement_in_the_hacienda_rebellion
         }
-
+        hidden_effect = {
+            every_country = {
+                news_event = {
+                    id = na_mex_news.1
+                    hours = 6
+                }
+            }
+            if = {
+                limit = {
+                    MEX = {
+                        has_country_flag = MEX_completed_land_reform
+                    }
+                }
+                MEX = {
+                    load_oob = "MEX_civil_war2"
+                }
+            }
+        }
         set_autonomy = {
             target = MSL
             autonomous_state = autonomy_free
@@ -139,11 +158,13 @@ country_event = { #CIVIL WAR
         set_country_flag = MEX_haciendes_rose_up
         #country_event = na_mex.5
         
-        MAC = {
-            set_country_flag = MEX_haciendes_rose_up
+        country_event = {
+            id = na_mex.5
+            hours = 6
         }
         hidden_effect = {
             MAC = {
+                set_country_flag = MEX_haciendes_rose_up
                 country_event = na_mex.7
                 set_power_balance = {
                     id = MEX_church_bop
@@ -180,49 +201,40 @@ country_event = { #CIVIL WAR
                 has_country_flag = mex_supports_reform_not
             }
         }
-        add_stability = -0.1
-        effect_tooltip = {
-            start_civil_war = {
-                ideology = neutrality
-                size = 0.1
-                states = all
-            }
-        }
-        every_country = {
-            limit = {
-                has_focus_tree = mexico_independent_states_focus
-            }
-            complete_national_focus = MSH_involvement_in_the_hacienda_rebellion
-        }
-        set_autonomy = {
-            target = MSL
-            autonomous_state = autonomy_free
-            end_wars = yes
-            end_civil_wars = no
-        }
-        MEX = {
-            set_country_flag = MEX_haciendes_rose_up
-        }
-        set_country_flag = MEX_haciendes_rose_up
-        #set_power_balance = {
-        #    id = MEX_church_bop
-        #    left_side = mex_secularism
-        #    right_side = mex_church
-        #}
         MAC = { 
             change_tag_from = MEX
         }
-        
-        #complete_national_focus = MEX_a_corpratist_mexico
-        set_country_flag = MEX_haciendes_rose_up
         hidden_effect = {
-            #MEX = {
-            #    country_event = {
-            #        id = na_mex.5
-            #        hours = 6
-            #    }
-            #}
-            #country_event = na_mex.7
+            every_country = {
+                news_event = {
+                    id = na_mex_news.1
+                    hours = 6
+                }
+            }
+            set_country_flag = MEX_haciendes_rose_up
+            add_stability = -0.1
+            every_country = {
+                limit = {
+                    has_focus_tree = mexico_independent_states_focus
+                }
+                complete_national_focus = MSH_involvement_in_the_hacienda_rebellion
+            }
+            set_autonomy = {
+                target = MSL
+                autonomous_state = autonomy_free
+                end_wars = yes
+                end_civil_wars = no
+            }
+            MEX = {
+                set_country_flag = MEX_haciendes_rose_up
+                hidden_effect = {
+                    country_event = {
+                        id = na_mex.5
+                        hours = 6
+                    }
+                }
+            }
+            country_event = na_mex.7
             MAC = {
                 inherit_technology = MEX
                 transfer_state = 582
@@ -252,7 +264,7 @@ country_event = { #Reformist vs Catholic
     desc = na_mex.5.d
     #picture = 
 
-    is_triggered_only = no
+    is_triggered_only = yes
     fire_only_once = yes
 
     option = { # We prefer reform
@@ -284,9 +296,10 @@ country_event = { # recovering eco event
     title = na_mex.6.t
     desc = na_mex.6.d
     trigger = {
-        date > 1936.8.1
+        date > 1936.10.1
         MAC = {
             exists = no
+            NOT = { has_war_with = MEX }
         }
         has_country_flag = MEX_haciendes_rose_up
     }
@@ -378,6 +391,82 @@ country_event = { #Party switch
             ideology = longism
             long_name = MEX_prm_long
             name = MEX_prm
+        }
+    }
+}
+country_event = { # Trotsky in Mexico
+    id = na_mex_trotsky.1
+    title = na_mex_trotsky.1.t
+    desc = na_mex_trotsky.1.d
+    #picture =
+    trigger = {
+        date > 1937.1.9
+        has_government = communism
+    }
+    mean_time_to_happen = {
+        days = 10
+    }
+
+    is_triggered_only = yes
+    fire_only_once = yes
+
+    option = { # What could go wrong?
+        name = na_mex_trotsky.1.a
+        ai_chance = {
+            factor = 50
+        }
+        add_stability = -0.05
+        promote_character = {
+            character = MEX_trotsky
+            ideology = marxism
+        }
+        set_country_flag = MEX_trotsky
+    }
+    option = { # He can stay, just not in government
+        name = na_mex_trotsky.1.b
+        ai_chance = {
+            factor = 50
+        }
+        
+        
+    }
+    option = { # No
+        name = na_mex_trotsky.1.c
+        ai_chance = {
+            factor = 50
+        }
+        add_political_power = 50
+        
+    }
+}
+
+### NEWS EVENTS
+
+news_event = {
+    id = na_mex_news.1
+    title = na_mex_news.1.t
+    desc = na_mex_news.1.d
+    is_triggered_only = yes
+    fire_only_once = yes
+    major = yes
+    option = {
+        name = na_mex_news.1.a
+        trigger = {
+            NOT = {
+                OR = {
+                    tag = MAC
+                    tag = MEX
+                }
+            }
+        }
+    }
+    option = {
+        name = na_mex_news.1.b
+        trigger = {
+            OR = {
+                tag = MAC
+                tag = MEX
+            }
         }
     }
 }
