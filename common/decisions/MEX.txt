@@ -26,3 +26,146 @@ MEX_upcoming_civil_war_category = {
 		}
 	}
 }
+MEX_regional_investment_opportunities = {
+	MEX_invest_in_state = {
+		visible = {
+			tag = MEX
+			has_completed_focus = MEX_regional_investment_opportunities
+		}
+		available = {
+			has_manpower > 500
+			tag = MEX
+			has_completed_focus = MEX_regional_investment_opportunities
+		}
+		state_target = yes
+		target_root_trigger = {
+			has_completed_focus = MEX_regional_investment_opportunities
+		}
+		target_trigger = {
+			FROM = {
+				is_owned_by = ROOT
+			}
+		}
+		days_remove = 90
+		cost = 100
+		days_re_enable = 730
+		complete_effect = {
+			add_manpower = -500
+		}
+		modifier = {
+			consumer_goods_factor = 0.05
+		}
+		remove_effect = {
+			FROM = {
+				if = {
+					limit = {
+						FROM = { infrastructure > 2 }
+					}
+					random_list = {
+						60 = {
+							add_building_construction = {
+								type = industrial_complex
+								level = 1
+								instant_build = yes
+							}
+						}
+						30 = {
+							add_building_construction = {
+								type = arms_factory
+								level = 1
+								instant_build = yes
+							}
+						}
+						10 = {
+							add_building_construction = {
+								type = infrastructure
+								level = 2
+								instant_build = yes
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						FROM = { infrastructure < 3 }
+					}
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+}
+MEX_religious_bop = {
+	MEX_discredit_the_church = {
+		visible = {
+			has_any_power_balance = yes
+			OR = {
+				tag = MEX
+				tag = MAC
+			}
+		}
+		available = {
+			power_balance_value = {
+				id = MEX_religious_bop
+				value < 0.89
+			}
+		}
+		days_remove = 30
+		days_re_enable = 120
+
+		remove_effect = {
+			add_power_balance_value = {
+				id = MEX_religious_bop
+				value = -0.15
+			}
+			add_stability = -0.05
+		}
+	}
+	MEX_uplift_the_church = {
+		visible = {
+			has_any_power_balance = yes
+			OR = {
+				tag = MEX
+				tag = MAC
+			}
+		}
+		available = {
+			power_balance_value = {
+				id = MEX_religious_bop
+				value > -0.89
+			}
+		}
+		days_remove = 30
+		days_re_enable = 120
+
+		remove_effect = {
+			add_power_balance_value = {
+				id = MEX_religious_bop
+				value = 0.15
+			}
+			add_political_power = -50
+		}
+	}
+}
+MEX_reuniting_mexico = {
+	unifying_mexico = {
+		visible = {
+			OR = {
+				tag = MEX
+				tag = MAC
+			}
+			has_completed_focus = MEX_our_foreign_policy
+		}
+		available = {
+			controls_all_of_mexico = yes
+		}
+		complete_effect = {
+			core_all_of_mexico = yes
+			set_cosmetic_tag = MSH_mexico
+		}
+	}
+}
